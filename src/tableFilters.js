@@ -643,6 +643,12 @@ function createFilterElement(label, value, operator = "AND", activeFilter){
             }
         }
 
+        const labelFilterContainer = document.getElementsByClassName(`${activeFilter.id}${label}Container`.replaceAll(" ", ""))
+        if (labelFilterContainer){
+            if (labelFilterContainer[0].children.length == 0){
+                labelFilterContainer[0].remove()
+            }
+        }
 
         if (tracker == speciesTracker){
             updateSpeciesMoveFilter()
@@ -653,14 +659,8 @@ function createFilterElement(label, value, operator = "AND", activeFilter){
         if(trainersFilter === activeFilter){
             trainerSpeciesMatchFilter(false)
         }
-        lazyLoading(true)
 
-        const labelFilterContainer = document.getElementsByClassName(`${activeFilter.id}${label}Container`.replaceAll(" ", ""))
-        if (labelFilterContainer){
-            if (labelFilterContainer[0].children.length == 0){
-                labelFilterContainer[0].remove()
-            }
-        }
+        lazyLoading(true)
     })
 
     filterOperator.addEventListener("focus", () => {
