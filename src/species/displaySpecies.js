@@ -3,21 +3,23 @@ window.speciesMoveFilter = null
 function updateSpeciesMoveFilter(sortTable = false){
     speciesMoveFilter = null
     const moveFiltersContainer = speciesFilterContainer.getElementsByClassName("speciesFilterMoveContainer")[0]
-    if (moveFiltersContainer){
-        const filters = moveFiltersContainer.getElementsByClassName("filter")
-        if (filters.length == 1){
-            if (filters[0].parentNode.children[0].value != "NOT"){
-                speciesMoveFilter = filters[0].innerText.replace(" ", "").split(":")[1]
-                Object.keys(moves).forEach(moveName => {
-                    if(moves[moveName]["ingameName"] === speciesMoveFilter){
-                        speciesMoveFilter = moveName
-                        if (sortTable){
-                            sortTableByLearnsets(true)
-                        }
-                    }
-                })
+    if (!moveFiltersContainer){
+        return
+    }
+    const filters = moveFiltersContainer.getElementsByClassName("filter")
+    if (filters.length != 1){
+        return
+    }
+    if (filters[0].parentNode.children[0].value != "NOT"){
+        speciesMoveFilter = filters[0].innerText.replace(" ", "").split(":")[1]
+        Object.keys(moves).forEach(moveName => {
+            if(moves[moveName]["ingameName"] === speciesMoveFilter){
+                speciesMoveFilter = moveName
+                if (sortTable){
+                    sortTableByLearnsets(true)
+                }
             }
-        }
+        })
     }
 }
 
