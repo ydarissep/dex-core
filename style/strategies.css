@@ -1,73 +1,52 @@
+/* ==========================================================================
+   strategies.css: strategy cards on the species panel
+   ========================================================================== */
+
 #speciesStrategies {
     word-break: break-word !important;
 }
 
 #showStrategies {
-    font-size: 21px;
-    font-weight: 700;
     width: fit-content;
     margin: 50px auto 0 auto;
-    border: 2px #e1e1e1 solid;
-    padding: 3px 7px 3px 7px;
-    color: #ccc !important;
+    padding: 4px 14px;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text-muted) !important;
+    border: 2px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    user-select: none;
+    transition:
+        background-color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease;
 }
+
+@media (hover: hover) {
+    #showStrategies:hover {
+        background: var(--hover-bg);
+        border-color: var(--theme-color);
+    }
+}
+
+/* ---------- Card ---------- */
 
 .strategyInfo {
-    border: 1px solid #424242;
-    background: rgb(29, 29, 29);
-    box-shadow: 3px 3px 3px #121212;
-    box-sizing: border-box;
-    border-radius: 8px;
-    padding: 1em 2em;
-    box-sizing: border-box;
     display: flex;
     flex-wrap: wrap;
+    box-sizing: border-box;
     max-width: 95%;
     margin: auto;
+    padding: 1em 2em;
+    background: var(--surface-row-even);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
 }
 
-.strategyTableContainer {
-    margin: .5em 0;
-    display: flex;
-    align-items: center;
-    min-width: 200px;
-    flex: 1 0 200px;
-}
-
-.strategyTable {
-    margin: initial;
-    border-spacing: 0;
-    box-shadow: none !important;
-}
-
-.strategyLabel {
-    text-align: right;
-    white-space: nowrap;
-}
-
-.strategyData {
-    padding-left: 1em;
-    text-align: initial;
-}
-
-.strategyTr{
-    background: initial !important;
-    border: none !important
-}
-
-.strategyName, .strategyTagsContainer {
+.strategyName,
+.strategyTagsContainer {
     text-align: center !important;
-}
-
-.strategySprite {
-    vertical-align: middle;
-}
-
-.strategyCommentContainer {
-    padding-top: 25px;
-    font-size: 19px;
-    text-align: left !important;
-    width: 100%;
 }
 
 .strategySpriteContainer {
@@ -76,27 +55,76 @@
     align-items: center;
 }
 
-.strategyTag {
-    margin-bottom: 15px;
-    padding: 6px 18px;
-    border: 2px solid #26354d;
-    border-radius: 12px;
-    font-size: 11px;
-    line-height: 140%;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    font-weight: 700;
+.strategySprite {
+    vertical-align: middle;
 }
 
+/* ---------- Label / value grid ---------- */
+
+.strategyTableContainer {
+    display: flex;
+    align-items: center;
+    flex: 1 0 200px;
+    min-width: 200px;
+    margin: 0.5em 0;
+}
+
+.strategyTable {
+    margin: initial;
+    border-spacing: 0;
+    box-shadow: none !important;
+}
+
+.strategyTr {
+    background: initial !important;
+    border: none !important;
+}
+
+.strategyLabel {
+    text-align: right;
+    white-space: nowrap;
+    color: var(--text-muted);
+}
+
+.strategyData {
+    padding-left: 1em;
+    text-align: initial;
+}
+
+/* ---------- Comment ---------- */
+
+.strategyCommentContainer {
+    width: 100%;
+    padding-top: 25px;
+    font-size: 19px;
+    line-height: 1.5;
+    text-align: left !important;
+}
+
+/* ---------- Tags ---------- */
+
 .strategyTagsContainer {
-    text-align: center !important;
     padding: 0px 0px 20px 0px;
 }
 
-.strategyTag + .strategyTag {
-    margin-left: 25px;
+.strategyTag {
+    margin-bottom: 15px;
+    padding: 6px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 140%;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: color-mix(in srgb, var(--blue-border) 22%, transparent);
+    border: 1px solid var(--blue-border);
+    border-radius: var(--radius-pill);
 }
+
+.strategyTag + .strategyTag {
+    margin-left: 12px;
+}
+
+/* ---------- Export ---------- */
 
 .strategyExportButton {
     display: block;
@@ -104,16 +132,15 @@
 }
 
 .exportSuccess {
-    background: green !important;
+    background: #2e7d32 !important;
 }
 
 .exportFailure {
-    background: red !important;
+    background: #c62828 !important;
 }
 
-@media 
-only screen and (max-width: 400px) {
-	.strategyTag {
-		margin-left: unset !important;
-	}
+@media only screen and (max-width: 400px) {
+    .strategyTag {
+        margin-left: unset !important;
+    }
 }

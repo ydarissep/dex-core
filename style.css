@@ -1,5 +1,63 @@
+/* ==========================================================================
+   style.css
+   Design tokens, base elements and components shared by every page.
+   Load this file first: the other stylesheets read the variables below.
+   ========================================================================== */
+
 :root {
+  color-scheme: dark;
+
+  /* Brand */
   --theme-color: burlywood;
+  --blue-border: #335796;
+
+  /* Semantic colors */
+  --positive: #64dd17;
+  --negative: #ef5350;
+  --info: #03a9f4;
+  --success: #4caf50;
+  --danger: crimson;
+
+  /* Surfaces */
+  --bg: #1a1a1e;
+  --surface-head: #121215;
+  --surface-panel: #1b1c1f;
+  --surface-row-even: #212125;
+  --surface-row-odd: #2a2a2f;
+  --surface-popup: #2b2b30;
+  --surface-input: rgba(0, 0, 0, 0.35);
+  --surface-subtle: rgba(215, 212, 231, 0.075);
+
+  /* Lines */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.32);
+
+  /* Interaction */
+  --hover-bg: rgba(255, 255, 255, 0.1);
+  --active-bg: rgba(255, 255, 255, 0.18);
+  --focus-ring: 2px solid var(--theme-color);
+
+  /* Text */
+  --text: #f1f1f1;
+  --text-muted: #b4b4bc;
+  --text-faint: #8a8a93;
+
+  /* Shape and depth */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.55);
+
+  /* Motion */
+  --dur-fast: 0.12s;
+  --dur: 0.2s;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Pokémon types, stored as "R, G, B" so they work inside rgb() and rgba() */
   --TYPE_NORMAL: 157, 157, 113;
   --TYPE_FIRE: 238, 129, 48;
   --TYPE_WATER: 99, 144, 240;
@@ -18,20 +76,46 @@
   --TYPE_DARK: 112, 87, 70;
   --TYPE_STEEL: 150, 148, 166;
   --TYPE_FAIRY: 214, 133, 173;
-  --blue-border: #335796;
 }
 
-* {
-  transition: background 0.2s ease-in-out;
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+html {
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
 }
 
 body {
-  font-family: 'Roboto Condensed', 'Pragati Narrow', Arial, sans-serif;
+  font-family: 'Roboto Condensed', 'Pragati Narrow', 'Arial Narrow', Arial, sans-serif;
   font-size: 18px;
   text-align: center;
-  color: #ffffff;
-  background: #1a1a1e;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
+
+::selection {
+  background: color-mix(in srgb, var(--theme-color) 40%, transparent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Everything the JS hides goes through a class containing "hide" */
+[class*="hide"] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Type badges and move categories
+   ========================================================================== */
 
 .TYPE_NORMAL {background: rgb(var(--TYPE_NORMAL));}
 .TYPE_FIRE {background: rgb(var(--TYPE_FIRE));}
@@ -56,6 +140,42 @@ body {
 .Special {filter: brightness(200%);}
 .Status {filter: brightness(300%);}
 
+.splitIcon {width: 40px;}
+
+.background,
+.backgroundSmall {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: 5px;
+  padding: 1px 2px;
+  font-family: sans-serif, Arial;
+  font-weight: 700;
+  font-size: 10px;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 1px #333;
+  user-select: none;
+  /* a light top edge and darker bottom edge give the badge a bit of depth */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+
+.background {
+  height: 23px;
+  width: 60px;
+}
+
+.backgroundSmall {
+  height: 18px;
+  width: 47.8px;
+}
+
+/* ==========================================================================
+   Semantic text colors (move names, items, stats, abilities, ...)
+   ========================================================================== */
+
 .Move, .Target {color: #86FF64;}
 .Item, .Split {color: #FFC2F0;}
 .BaseStats {color: #70FFFA;}
@@ -68,228 +188,250 @@ body {
 .TMHMLearnsets {color: #00FFFF !important;}
 .tutorLearnsets {color: #FFFF00 !important;}
 
-.splitIcon {width: 40px;}
-
-.credits {
-  text-align: left !important;
-  margin: 10px;
-  font-size: 16px;
-  min-width: clamp(100px, 500px, 90%);
-}
-
-#tableButton, #tableInput {
-  padding: 8px 0px 8px 0px;
-}
-
-#tableButton, #footerButtonContainer, #tableFilter {
-  user-select: none;
-}
-
-[class*="hide"] {
-  display: none !important
-}
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
 
 button[type='button'] {
   width: 100px;
-  background: rgba(0, 0, 0, 0.35);
-  outline: none;
-  padding: 8px;
-  border: 2px solid var(--blue-border);
   margin-top: 5px;
-  border-radius: 12px;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 15px;
   font-weight: 700;
-  color: #f1f1f1;
+  color: var(--text);
+  background: var(--surface-input);
+  border: 2px solid var(--blue-border);
+  border-radius: var(--radius-md);
   cursor: pointer;
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    transform var(--dur-fast) ease;
 }
 
+button[type='button']:active {
+  transform: translateY(1px);
+}
+
+#tableButton,
+#tableInput {
+  padding: 8px 0;
+}
+
+#tableButton,
+#footerButtonContainer,
+#tableFilter {
+  user-select: none;
+}
+
+/* Toggle chips used for settings */
 .setting {
   font-size: 12px !important;
   width: revert !important;
   border: 1px solid var(--theme-color) !important;
   padding: 6px !important;
   border-radius: 8px !important;
-  transition: background 0s ease-in-out !important;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--dur-fast) ease;
 }
 
 .setting.activeSetting {
-  border: 1px solid green !important;
+  border: 1px solid var(--success) !important;
 }
 
-.activeButton, .activeSetting {
-  background: rgba(255, 255, 255, 0.125) !important;
+.activeButton,
+.activeSetting {
+  background: var(--active-bg) !important;
 }
+
+/* Floating round button */
+.utilityButton {
+  position: fixed;
+  bottom: 5px;
+  right: calc(50vw - 750px);
+  z-index: 9998;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  font-family: sans-serif, arial;
+  font-size: 1.5rem;
+  color: var(--text);
+  text-decoration: none;
+  background: red;
+  border-radius: 50%;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--dur) ease-in-out,
+    transform var(--dur) var(--ease);
+}
+
+@media only screen and (max-width: 1550px) {
+  .utilityButton {
+    right: 5px !important;
+  }
+}
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
 
 table {
   margin: auto;
   border-collapse: collapse;
-  box-shadow: 0 0 15px 0 rgba(255, 255, 255, 0.02);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
 }
 
 thead {
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--surface-head);
 }
 
 th {
+  padding: 6px 5px;
   font-weight: 700;
-  padding: 5px 5px;
+  transition: background-color var(--dur-fast) ease;
 }
 
 .th-sort-asc::after {
   content: "\25b4";
+  color: var(--theme-color);
 }
 
 .th-sort-desc::after {
   content: "\25be";
+  color: var(--theme-color);
 }
 
-.th-sort-asc, .th-sort-desc {
+.th-sort-asc,
+.th-sort-desc {
   background: rgba(255, 255, 255, 0.1) !important;
 }
 
-tbody > tr:nth-of-type(even) {  
-  background: #212125;
+tbody > tr {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color var(--dur-fast) ease;
 }
 
-tbody > tr:nth-of-type(odd) {  
-  background: #2e2e33;
-  border-top: 1px solid rgba(255,255,255,0.5);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+tbody > tr:nth-of-type(even) {
+  background: var(--surface-row-even);
 }
 
-tbody > tr:last-child {  
-  border-top: 1px solid rgba(255,255,255,0.5);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+tbody > tr:nth-of-type(odd) {
+  background: var(--surface-row-odd);
 }
+
+/* ==========================================================================
+   Search input
+   ========================================================================== */
 
 input[type="search"] {
-  height: 40px;
-  padding: 8px;
-  border-radius: 3px;
-  outline: none;
-  border: 2px solid var(--blue-border);
-  background: rgba(0, 0, 0, 0.35);
   box-sizing: border-box;
-  color: #f1f1f1;
+  width: 300px;
+  height: 40px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 16px; /* 16px also stops iOS Safari zooming in on focus */
   font-weight: 700;
   text-align: left !important;
-  width: 300px;
+  color: var(--text);
+  background: var(--surface-input);
+  border: 2px solid var(--blue-border);
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
 }
 
-input[type="search"]:focus, input[type="search"]:hover {
+input[type="search"]::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+input[type="search"]:focus,
+input[type="search"]:hover {
   background: rgba(255, 255, 255, 0.15);
 }
 
-@media 
-only screen and (max-width: 350px) {
+input[type="search"]:focus {
+  outline: none;
+  border-color: var(--theme-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-color) 30%, transparent);
+}
+
+@media only screen and (max-width: 350px) {
   input[type="search"] {
-      width: 200px;
+    width: 200px;
   }
 }
 
-@media (hover: hover) {
-  button[type='button']:hover {
-    background: rgba(255, 255, 255, 0.25);
-  }
-
-  .utilityButton:hover {
-    background: salmon;
-    cursor: pointer;
-}
-
-  .tableFilter:hover {
-    background: rgba(255, 255, 255, 0.35) !important;
-  }
-
-  .crossOnHover:hover {
-    cursor: pointer;
-    text-decoration: line-through !important;
-    background: rgba(215, 212, 231, 0.1) !important;
-  }
-}
-
-@media 
-only screen and (max-width: 1550px) {
-  .utilityButton {
-      right: 5px !important;
-  }
-}
-
-.utilityButton {
-  font-family: sans-serif, arial;
-  position: fixed;
-  bottom: 5px;
-  right: calc(50vw - 750px);
-  background: red;
-  width: 50px;
-  height: 50px;
-  display: flex;
-  z-index: 9998;
-  justify-content: center;
-  align-items: center;
-  color: #f1f1f1;
-  font-size: 1.5rem;
-  text-decoration: none;
-  border-radius: 50%;
-  transition: 0.2s ease-in-out;
-  filter: opacity(100%);
-  user-select: none;
-}
+/* ==========================================================================
+   Filters
+   ========================================================================== */
 
 #tableFilter {
   max-width: 1000px;
   margin: auto;
 }
 
-.tableFilter, .filter {
-    padding: 4px 9px 4px 9px;
-    margin: 1px 1px 1px 1px;
-    display: inline-block;
-    border-radius: 10px;
-    border: 1px solid gray;
-    background: rgba(215, 212, 231, 0.2) !important;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 17px;
+.tableFilter,
+.filter {
+  display: inline-block;
+  margin: 1px;
+  padding: 4px 11px;
+  font-size: 17px;
+  font-weight: 700;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(215, 212, 231, 0.2) !important;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease;
 }
 
 .filterContainer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .filterContainer > div {
-    background-color: rgba(0, 0, 0, 0.25);
-    margin: 8px;
-    padding: 10px 15px 10px 15px !important;
-    width: auto;
-    border-radius: 50px;
+  width: auto;
+  margin: 8px;
+  padding: 10px 15px !important;
+  background-color: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-subtle);
+  border-radius: 50px;
 }
 
-.activeFilter, .filterListContainer {
+.activeFilter,
+.filterListContainer {
   margin-top: 12px;
   margin-bottom: 12px;
 }
 
 .newFilterContainer {
-  margin: 0px 5px 0px 5px;
+  margin: 0 5px;
 }
 
 .newFilter {
-  transition: background 0s ease-in-out !important;
   font-size: 16px !important;
-  color: rgba(150, 150, 150, 1) !important;
+  color: var(--text-muted) !important;
 }
 
 .logicalConnector {
-    color: white;
-    padding: 1px 2px 1px 2px;
-    margin: 1px 1px 1px 1px;
-    border-radius: 10px;
-    border: 1px solid gray;
-    background: rgba(215, 212, 231, 0.2) !important;
-    font-weight: 700;
-    font-size: 10px;
+  margin: 1px;
+  padding: 1px 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(215, 212, 231, 0.2) !important;
 }
 
 .logicalConnector option {
@@ -297,160 +439,48 @@ only screen and (max-width: 1550px) {
   color: #ffffff;
 }
 
-.background {
-  transition: background 0s ease-in-out !important;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  border: none;
-  height: 23px;
-  width: 60px;
-  border-radius: 5px;
-  font-weight: 700;
-  font-size: 10px;
-  text-transform: uppercase;
-  text-shadow: 1px 1px 1px #333;
-  padding: 1px 2px 1px 2px;
-  font-family: sans-serif, Arial;
-}
+/* ==========================================================================
+   Overlays and popups
+   ========================================================================== */
 
-.backgroundSmall {
-  transition: background 0s ease-in-out !important;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  border: none;
-  height: 18px;
-  width: 47.8px;
-  border-radius: 5px;
-  font-weight: 700;
-  font-size: 10px;
-  text-transform: uppercase;
-  text-shadow: 1px 1px 1px #333;
-  padding: 1px 2px 1px 2px;
-  font-family: sans-serif, Arial;
-}
-
-#footerName {
-  font-size: revert !important;
-}
-
-.underline {
-  text-decoration: underline;
-}
-
-.bold {
-  font-weight: 700;
-}
-
-.wrap {
-  flex-wrap: wrap;
-}
-
-.flex {
-  display: flex;
-}
-
-.flexColumn {
-  flex-direction: column;
-}
-
-.flexRow {
-  flex-direction: row;
-}
-
-.flexCenter {
-  align-items: center;
-}
-
-.flexAlign {
-  align-items: center;   
-}
-
-.flexCenterContainer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hover {
-  cursor: pointer;
-}
-
-.reduceOpacity {
-  opacity: 0.75;
-}
-
-.fixed, .fixedPanel, .fixedAbilities {
-  overflow-y: hidden;
-  height: 100%;
-}
-
-#overlay, #overlayAbilities {
+#overlay,
+#overlayAbilities {
   display: none;
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
+  inset: 0;
   z-index: 9999;
   overflow-y: scroll;
+  overscroll-behavior: contain;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+#popup,
+#popupAbilities {
+  width: fit-content;
+  margin: auto;
+  padding: 12px;
+  background-color: var(--surface-popup);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
 }
 
 #popup {
   max-height: 85%;
-  overflow: auto;
   max-width: 90%;
-}
-
-#popup, #popupAbilities {
-  background-color: #3D3B3B;
-  padding: 10px;
-  border: 3px solid #ccc;
-  border-radius: 14px;
-  width: fit-content;
-  margin: auto;
+  overflow: auto;
 }
 
 #popupAbilities {
   text-align: left !important;
   font-size: min(max(2.5vw, 16px), 20px) !important;
+  line-height: 1.4;
 }
 
 #popup h2 {
   margin-top: 0;
   text-align: center;
-}
-
-.popupTrainerMoveTypeSplitContainer {
-  display: flex;
-  position: relative;
-  left: 27%;
-  margin-bottom: 15px;
-}
-
-.popupTrainerMoveType {
-  margin-right: 15px;
-}
-
-.popupTrainerMoveStat {
-  padding-bottom: 15px;
-  display: inline-block;
-  width: 33.3%;
-  font-weight: 700;
-  white-space: nowrap;
-  text-align: center;
-}
-
-.popupTrainerMoveEffect {
-  text-align: center;
-  margin-bottom: 15px;
-}
-
-.popupTrainerMoveDescription {
-  width: 250px;
-  text-align: justify;
 }
 
 #popup ul {
@@ -463,18 +493,144 @@ only screen and (max-width: 1550px) {
 
 #popup p {
   margin-bottom: 10px;
+  line-height: 1.4;
 }
 
+.popupFilterButton,
+.speciesPanelMiscButton {
+  border: 2px solid #ffffff !important;
+}
+
+.popupTrainerMoveTypeSplitContainer {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.popupTrainerMoveType {
+  margin-right: 15px;
+}
+
+.popupTrainerMoveStat {
+  display: inline-block;
+  width: 33.3%;
+  padding-bottom: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.popupTrainerMoveEffect {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.popupTrainerMoveDescription {
+  width: min(250px, 100%);
+  text-align: left;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Links, footer, credits
+   ========================================================================== */
+
 .hyperlink {
+  color: #ffffff;
   text-decoration: underline;
-  color: #FFFFFF;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast) ease;
 }
 
 .hyperlink:hover {
   color: #A8D3FF !important;
+  text-decoration-color: currentColor;
   cursor: pointer;
 }
 
-.popupFilterButton, .speciesPanelMiscButton {
-  border: 2px solid #ffffff !important;
+.credits {
+  text-align: left !important;
+  margin: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  min-width: clamp(100px, 500px, 90%);
+}
+
+#footerName {
+  font-size: revert !important;
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+.underline {text-decoration: underline;}
+.bold {font-weight: 700;}
+.wrap {flex-wrap: wrap;}
+.flex {display: flex;}
+.flexColumn {flex-direction: column;}
+.flexRow {flex-direction: row;}
+.flexCenter {align-items: center;}
+.flexAlign {align-items: center;}
+.hover {cursor: pointer;}
+.reduceOpacity {opacity: 0.75;}
+
+.flexCenterContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Applied to <body> while an overlay is open */
+.fixed,
+.fixedPanel,
+.fixedAbilities {
+  overflow-y: hidden;
+  height: 100%;
+}
+
+/* ==========================================================================
+   Hover states (only on devices that can hover, so touch screens don't
+   get "stuck" hover styles after a tap)
+   ========================================================================== */
+
+@media (hover: hover) {
+  button[type='button']:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: color-mix(in srgb, var(--blue-border) 65%, white);
+  }
+
+  .utilityButton:hover {
+    background: salmon;
+    transform: translateY(-2px);
+  }
+
+  .tableFilter:hover {
+    background: rgba(255, 255, 255, 0.35) !important;
+  }
+
+  .crossOnHover:hover {
+    cursor: pointer;
+    text-decoration: line-through !important;
+    background: rgba(215, 212, 231, 0.1) !important;
+  }
+}
+
+/* ==========================================================================
+   Respect "reduce motion". Animations still finish (so end states apply),
+   they just stop being visible.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,92 +1,103 @@
+/* ==========================================================================
+   speciesPanel.css: species detail overlay
+   ========================================================================== */
+
+/* ---------- Overlay and main container ---------- */
+
 #overlaySpeciesPanel {
 	display: none;
 	position: fixed;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
+	inset: 0;
 	z-index: 9000;
 	overflow-y: scroll;
-	background-color: rgba(0, 0, 0, 0.35);
+	overscroll-behavior: contain;
+	background-color: rgba(0, 0, 0, 0.6);
+	backdrop-filter: blur(3px);
 }
 
 #speciesPanelMainContainer {
 	justify-content: center;
 	max-width: min(1000px, 90%);
 	margin: auto;
-	background: #1b1c1f;
-	border: 2px solid #ccc;
-  	border-radius: 14px;
+	background: var(--surface-panel);
+	border: 1px solid var(--border-strong);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-lg);
 }
 
+/* ---------- Sprite history (the row of form/shiny buttons) ---------- */
+
 #speciesPanelHistoryContainer {
-    margin: 10px 0px 5px 0px;
-    user-select: none;
+	margin: 10px 0px 5px 0px;
+	user-select: none;
 }
 
 #speciesPanelHistoryContainer.speciesPanelHistorySticky {
-    position: sticky;
-    top: 0;
-    background: #1b1c1f;
-    z-index: 100;
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background: var(--surface-panel);
+	box-shadow: 0 8px 12px -10px rgba(0, 0, 0, 0.8);
 }
 
 .historyAnimation {
-    margin: 0px 2px 0px 2px;
-    padding: 5px;
-    border: 2px solid grey;
-    background-color: rgba(255, 255, 255, 0.1);
-    border-radius: 15%;
-    position: relative;
-    cursor: pointer;
+	position: relative;
+	display: inline-flex;
 	width: 64px;
 	height: 64px;
-	display: inline-flex;
+	margin: 0px 2px 0px 2px;
+	padding: 5px;
+	border: 2px solid var(--text-faint);
+	border-radius: 15%;
+	background-color: rgba(255, 255, 255, 0.1);
+	cursor: pointer;
+	transition: border-color var(--dur-fast) ease-in-out;
 }
 
 .historyAnimation > img {
-    width: 64px;
-    height: 64px;
+	width: 64px;
+	height: 64px;
 }
 
 .historyActive {
-    border: 2px solid green !important;
-}
-
-.historyAnimation.clicked:not(.locked) {
-    animation: lockAnimation 0.75s forwards;
-}
-
-.historyAnimation.clicked.locked {
-    animation: unlockAnimation 0.75s forwards;
-}
-
-.historyAnimation:hover:not(.historyActive) {
-    border: 2px solid var(--theme-color) !important;
-    transition: border 0.1s ease-in-out;
+	border-color: var(--success) !important;
 }
 
 .locked {
-    background-color: rgba(0, 0, 0, 0.3);
+	background-color: rgba(0, 0, 0, 0.3);
+}
+
+.historyAnimation.clicked:not(.locked) {
+	animation: lockAnimation 0.75s forwards;
+}
+
+.historyAnimation.clicked.locked {
+	animation: unlockAnimation 0.75s forwards;
 }
 
 @keyframes lockAnimation {
-    100% {
-        background-color: rgba(0, 0, 0, 0.3);
-    }
+	100% {
+		background-color: rgba(0, 0, 0, 0.3);
+	}
 }
 
 @keyframes unlockAnimation {
-    100% {
-        background-color: rgba(255, 255, 255, 0.1);
-    }
+	100% {
+		background-color: rgba(255, 255, 255, 0.1);
+	}
+}
+
+@media (hover: hover) {
+	.historyAnimation:hover:not(.historyActive) {
+		border-color: var(--theme-color) !important;
+	}
 }
 
 @media only screen and (max-width: 500px) {
-    .historyAnimation {
-        width: 50px !important;
-        height: 50px !important;
-    }
+	.historyAnimation {
+		width: 50px !important;
+		height: 50px !important;
+	}
 
 	.historyAnimation > img {
 		width: 50px !important;
@@ -95,10 +106,10 @@
 }
 
 @media only screen and (max-width: 425px) {
-    .historyAnimation {
-        width: 45px !important;
-        height: 45px !important;
-    }
+	.historyAnimation {
+		width: 45px !important;
+		height: 45px !important;
+	}
 
 	.historyAnimation > img {
 		width: 45px !important;
@@ -107,44 +118,50 @@
 }
 
 @media only screen and (max-width: 400px) {
-    .historyAnimation {
-        margin: 0px !important;
-    }
+	.historyAnimation {
+		margin: 0px !important;
+	}
 }
 
 @media only screen and (max-width: 375px) {
-    .historyAnimation {
-        padding: 3px !important;
-    }
+	.historyAnimation {
+		padding: 3px !important;
+	}
 }
 
+/* ---------- Shiny toggle ---------- */
+
 #shinyContainer {
-    text-align: left;
-    margin-left: 20px;
-    margin-top: 10px;
+	text-align: left;
+	margin-left: 20px;
+	margin-top: 10px;
 }
 
 #shinyToggle {
-    display: inline-flex;
-    margin-right: 10px;
-    padding: 3px;
-    border: 2px solid grey;
-    background-color: rgba(255, 255, 255, 0.1);
-    border-radius: 15%;
-    cursor: pointer;
-}
-
-#shinyToggle:hover {
-	border: 2px solid var(--theme-color) !important;
-    transition: border 0.1s ease-in-out;
+	display: inline-flex;
+	margin-right: 10px;
+	padding: 3px;
+	border: 2px solid var(--text-faint);
+	border-radius: 15%;
+	background-color: rgba(255, 255, 255, 0.1);
+	cursor: pointer;
+	transition: border-color var(--dur-fast) ease-in-out;
 }
 
 #shinyToggle.toggled {
-	border: 2px solid green !important;
+	border-color: var(--success) !important;
 }
 
+@media (hover: hover) {
+	#shinyToggle:hover:not(.toggled) {
+		border-color: var(--theme-color) !important;
+	}
+}
+
+/* ---------- Layout of the panel's sections ---------- */
+
 #speciesAbilitiesMainContainer {
-    padding-top: 20px;
+	padding-top: 20px;
 }
 
 #speciesPanelSubcontainer1, #speciesPanelSubcontainer2, #speciesBaseStatsGraphContainer, #speciesEvolutionsText, #speciesFormesText, #speciesChangesContainer {
@@ -155,6 +172,12 @@
 	text-align: left !important;
 }
 
+#speciesPanelSubcontainer1, #speciesPanelSubcontainer2, #speciesEvolutionsMainContainer {
+	padding: 15px 0px 0px 0px;
+}
+
+/* ---------- Name, ID, sprite ---------- */
+
 #speciesName {
 	font-size: 20pt !important;
 }
@@ -162,7 +185,7 @@
 #speciesID {
 	font-size: 13pt !important;
 	margin-left: 5px;
-	color: #999999;
+	color: var(--text-faint);
 }
 
 #speciesSprite {
@@ -170,49 +193,26 @@
 	width: 128px;
 	height: 128px;
 	image-rendering: pixelated;
+	filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
 }
+
+/* ---------- Section headings and text ---------- */
 
 .speciesPanelText {
 	margin-bottom: 5px;
 	font-size: 11.1pt !important;
 	font-weight: 700;
-	color: var(--theme-color);	
-}
-
-#speciesPanelSubcontainer1, #speciesPanelSubcontainer2, #speciesEvolutionsMainContainer {
-	padding: 15px 0px 0px 0px;
+	letter-spacing: 0.03em;
+	color: var(--theme-color);
 }
 
 .speciesPanelTextPadding {
 	padding: 2px 0px 7px 15px;
 }
+
 .speciesPanelAbilitiesDescriptionPadding {
 	padding: 0px 0px 7px 15px;
-}
-
-#speciesChanges {
-	width: max-content;
-}
-
-#speciesChangesContainer {
-	margin-top: 16px;
-}
-
-.nerf {
-	color: #ef5350;
-}
-
-.buff {
-	color: #64dd17;
-}
-
-.changeTextAlignFlex {
-	flex: 1;
-	text-align: right;
-}
-
-.speciesPanelStatPadding {
-	padding-right: 15px;
+	line-height: 1.4;
 }
 
 #speciesPaneMiscContainer {
@@ -223,11 +223,47 @@
 	width: auto !important;
 }
 
+.speciesPanelStatPadding {
+	padding-right: 15px;
+}
+
+/* ---------- Changes (buffs / nerfs) ---------- */
+
+#speciesChanges {
+	width: max-content;
+}
+
+#speciesChangesContainer {
+	margin-top: 16px;
+}
+
+.nerf {
+	color: var(--negative);
+}
+
+.buff {
+	color: var(--positive);
+}
+
+.changeTextAlignFlex {
+	flex: 1;
+	text-align: right;
+}
+
+/* ---------- Evolutions ---------- */
+
 .evoMethod {
 	display: flex;
 	align-items: center;
-	cursor: pointer;
 	padding: 5px 0px 5px 0px;
+	border-radius: var(--radius-sm);
+	cursor: pointer;
+}
+
+@media (hover: hover) {
+	.evoMethod:hover {
+		background: var(--hover-bg);
+	}
 }
 
 #speciesEvoTable {
@@ -235,89 +271,85 @@
 	border: none !important;
 }
 
-
 #speciesEvoTableContainer {
 	box-shadow: none !important;
 	margin: 0% !important;
 }
 
+/* ---------- Base stats graph ---------- */
+
 #statsSection {
-  justify-content: center;
-  padding: 10px 0px 25px 0px;
+	justify-content: center;
+	padding: 10px 0px 25px 0px;
 }
 
 #statsNames {
-  display: grid;
-  grid-template-rows: repeat(1fr);
-  font-size: 15px;
-  line-height: 0;
+	display: grid;
+	font-size: 15px;
+	line-height: 0;
 }
-
 
 #statsNames p {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-right: 5px;
-  font-weight: 700;
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin-right: 5px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
 }
-
-
 
 .statsGraphHeader {
 	font-weight: 700;
 }
 
-
 #statsGraph {
-  width: 200px;
-  display: grid;
-  grid-template-rows: repeat(1fr);
+	display: grid;
+	width: 200px;
 }
-
 
 #statsGraph > div {
-  margin: 0.4rem 0;
-  filter: opacity(90%);
-  border-radius: 3px;
-  transition: background 0s ease-in-out !important;
-  height: 17.2px;
+	height: 17.2px;
+	margin: 0.4rem 0;
+	border-radius: 4px;
+	filter: opacity(90%);
+	transition: width 0.35s var(--ease);
 }
 
-
+/* The total (last row) sits a little lower than the six stats */
 #statsNames p:last-child, #statsGraph div:last-child {
-  transform: translateY(15px);
+	transform: translateY(15px);
 }
 
-
-
-
-
+/* ---------- Mini sprites ---------- */
 
 .miniSprite {
 	padding: 0px 15px 5px 15px;
 	width: 32px;
-    height: 32px;
-    aspect-ratio: auto 32 / 32;
+	height: 32px;
+	aspect-ratio: auto 32 / 32;
 }
 
 .miniSprite2 {
 	padding-left: 5px;
 	width: 32px;
-    height: 32px;
-    aspect-ratio: auto 32 / 32;
+	height: 32px;
+	aspect-ratio: auto 32 / 32;
 }
 
 .miniSprite3 {
 	padding: 0px 15px 5px 15px;
 	width: 48px;
-  	height: 48px;
-  	aspect-ratio: auto 48 / 48;
+	height: 48px;
+	aspect-ratio: auto 48 / 48;
 }
+
+/* ---------- Type charts ---------- */
 
 [class*="typeChartOffensive"], [class*="typeChartDefensive"] {
 	margin-top: 2px;
 	font-size: 14px;
+	border-radius: 4px;
+	text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
 }
 
 #speciesDefensiveTypeChartContainer, #speciesOffensiveTypeChartContainer {
@@ -333,13 +365,18 @@
 	background: rgba(0, 0, 0, 0.7);
 }
 
+/* Bright greens get dark text so the multiplier stays readable */
 .typeChartDefensive0\.25, .typeChartDefensive0\.125 {
 	background: rgb(100, 221, 23);
+	color: #0b1f02;
 	font-size: 14px;
+	text-shadow: none;
 }
 
 .typeChartDefensive0\.5, .typeChartOffensive2 {
 	background: rgba(100, 221, 23, 0.7);
+	color: #0b1f02;
+	text-shadow: none;
 }
 
 .typeChartDefensive2, .typeChartOffensive0\.5 {
@@ -355,23 +392,23 @@
 	font-family: sans-serif, Arial;
 }
 
-@media
-only screen and (max-width: 500px) {
-  #speciesPanelMainContainer .backgroundSmall {
-    width: 32px;
-  }
+@media only screen and (max-width: 500px) {
+	#speciesPanelMainContainer .backgroundSmall {
+		width: 32px;
+	}
 }
 
+/* ---------- Learnsets ---------- */
 
 #speciesPanelTablesContainer > table {
-    width: 100%;
+	width: 100%;
 }
 
 #speciesPanelTablesContainer > table > thead > tr > th {
-    background: rgba(215, 212, 231, 0.075); 
-    color: #f1f1f1; 
-    font-weight: 700;
-    padding: 0.5rem 0.5rem;
+	padding: 0.5rem 0.5rem;
+	font-weight: 700;
+	color: var(--text);
+	background: var(--surface-subtle);
 }
 
 .speciesPanelLearnsetsTableMargin {
@@ -381,15 +418,19 @@ only screen and (max-width: 500px) {
 	font-size: min(max(2.5vw, 14.5px), 17px) !important;
 }
 
-.speciesPanelLearnsetsTableMargin th:hover, .speciesPanelLearnsetsTableMargin tbody tr:hover {
-	background: rgba(255, 255, 255, 0.2) !important;
-    cursor: pointer;
+.speciesPanelLearnsetsTableMargin th,
+.speciesPanelLearnsetsTableMargin tbody tr {
+	cursor: pointer;
 }
 
-#hideLevelUpFromPreviousEvolution.activeSetting, #hideLevelUp.activeSetting, #hideTMHM.activeSetting, #hideTutor.activeSetting, #hideEggMoves.activeSetting {
-	border: 2px solid red;
+@media (hover: hover) {
+	.speciesPanelLearnsetsTableMargin th:hover,
+	.speciesPanelLearnsetsTableMargin tbody tr:hover {
+		background: var(--hover-bg) !important;
+	}
 }
 
+/* Hide/show toggles for each learnset category. Red = that category is currently hidden. */
 #hideLevelUpFromPreviousEvolution, #hideLevelUp, #hideTMHM, #hideTutor, #hideEggMoves {
 	padding: 0px;
 	margin: 0px 0px 4px 4px;
@@ -397,23 +438,29 @@ only screen and (max-width: 500px) {
 	border: 2px solid var(--blue-border);
 }
 
-@media 
-only screen and (max-width: 600px) {
+#hideLevelUpFromPreviousEvolution.activeSetting, #hideLevelUp.activeSetting, #hideTMHM.activeSetting, #hideTutor.activeSetting, #hideEggMoves.activeSetting {
+	border: 2px solid var(--negative);
+}
+
+/* ---------- Responsive ---------- */
+
+@media only screen and (max-width: 600px) {
+	/* the panel becomes full-bleed on phones */
 	#speciesPanelMainContainer {
 		max-width: revert !important;
 		border: none !important;
+		border-radius: 0;
+		box-shadow: none;
 	}
 }
 
-@media 
-only screen and (max-width: 550px) {
+@media only screen and (max-width: 550px) {
 	.speciesPanelLearnsetsEffect {
 		display: none;
 	}
 }
 
-@media 
-only screen and (max-width: 375px) {
+@media only screen and (max-width: 375px) {
 	#speciesSprite {
 		width: 96px;
 		height: 96px;
@@ -425,62 +472,58 @@ only screen and (max-width: 375px) {
 	}
 }
 
-@media 
-only screen and (max-width: 350px) {
+@media only screen and (max-width: 350px) {
 	.speciesPanelLearnsetsPP {
 		display: none !important;
 	}
 }
 
-@media 
-only screen and (max-width: 380px) {
+@media only screen and (max-width: 380px) {
 	#speciesSprite {
 		padding-right: unset;
 	}
 }
 
-@media /* resize evo conditions, mainly :) */
-only screen and (max-width: 500px) {
-    #speciesEvoTable {
-        font-size: 16px;
-    }
+/* Shrink evolution conditions on narrow screens */
+@media only screen and (max-width: 500px) {
+	#speciesEvoTable {
+		font-size: 16px;
+	}
 
 	#speciesPanelContainer .backgroundSmall[class*="TYPE_"] {
-        font-size: 8px !important;
-        letter-spacing: -0.5px;
-    }
+		font-size: 8px !important;
+		letter-spacing: -0.5px;
+	}
 }
 
-@media /* resize evo conditions */
-only screen and (max-width: 450px) {
-    #speciesEvoTable {
-        font-size: 15px;
-    }
+@media only screen and (max-width: 450px) {
+	#speciesEvoTable {
+		font-size: 15px;
+	}
 
-    #speciesEvoTable img {
-        padding: 0px 5px 5px 5px !important;
-    }
-
-    .evoLongLineLength {
-        font-size: 14px !important;
-    }
-
-    .evoLongLineLength img {
-        padding: 0px 3px 5px 3px !important;
-    }
-}
-
-@media /* resize evo conditions */
-only screen and (max-width: 359px) {
-    #speciesEvoTable {
-        font-size: 14px;
-    }
+	#speciesEvoTable img {
+		padding: 0px 5px 5px 5px !important;
+	}
 
 	.evoLongLineLength {
-        font-size: 13px !important;
-    }
+		font-size: 14px !important;
+	}
 
-    .evoLongLineLength img {
-        padding: 0px 0px 5px 0px !important;
-    }
+	.evoLongLineLength img {
+		padding: 0px 3px 5px 3px !important;
+	}
+}
+
+@media only screen and (max-width: 359px) {
+	#speciesEvoTable {
+		font-size: 14px;
+	}
+
+	.evoLongLineLength {
+		font-size: 13px !important;
+	}
+
+	.evoLongLineLength img {
+		padding: 0px 0px 5px 0px !important;
+	}
 }

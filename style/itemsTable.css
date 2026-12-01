@@ -1,84 +1,124 @@
+/* ==========================================================================
+   itemsTable.css: items by location
+   ========================================================================== */
+
 #itemsTable {
-    box-shadow: none !important;
-    width: min(400px, 99%);
+  box-shadow: none !important;
+  width: min(400px, 99%);
 }
 
 table[id*="ITEM_"] {
-    margin-bottom: 50px;
-    width: min(400px, 99%);
+  margin-bottom: 50px;
+  width: min(400px, 99%);
 }
 
 .itemSprite {
-    height: 48px !important;
-    width: 48px !important;
-    image-rendering: pixelated !important;
-    float: left;
+  float: left;
+  height: 48px !important;
+  width: 48px !important;
+  margin-right: 8px;
+  image-rendering: pixelated !important;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
 }
 
 .itemName {
-    color: ghostwhite;
-    font-size: 25px;
+  color: ghostwhite;
+  font-size: 25px;
+  line-height: 1.2;
 }
 
 .itemDescription {
-    font-weight: normal;
-    padding-top: 10px;
-    font-size: 20px;
+  padding-top: 10px;
+  font-size: 20px;
+  font-weight: normal;
+  line-height: 1.35;
+  color: var(--text-muted);
 }
 
+/* Crossed-off items: dimmed light text (the old value was dark on a dark background) */
 .itemCrossed {
-    color: rgba(0, 0, 0, 0.55) !important;
-    text-decoration: line-through;
+  color: rgba(255, 255, 255, 0.35) !important;
+  text-decoration: line-through;
 }
 
-#itemsTable table tbody tr:hover {
-    text-decoration: line-through;
-    cursor: pointer;
+#itemsTable table tbody tr {
+  cursor: pointer;
 }
 
-.pocketButton, .methodButton {
-    background: rgba(0, 0, 0, 0.35);
-    outline: none;
-    border: 2px solid gray;
-    border-radius: 6px;
-    color: #f1f1f1;
-    cursor: pointer;
-    font-size: 13px !important;
-    margin: 1px;
+/* ---------- Pocket / method filter toggles ---------- */
+
+.pocketButton,
+.methodButton {
+  margin: 1px;
+  padding: 3px 8px;
+  font-family: inherit;
+  font-size: 13px !important;
+  color: var(--text);
+  background: var(--surface-input);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
 }
 
-#pocketContainer, #methodContainer {
-    padding-top: 10px;
+.pocketButton.activeSetting,
+.methodButton.activeSetting {
+  border-color: var(--theme-color);
 }
 
-.methodButton.activeSetting:hover, .pocketButton.activeSetting:hover {
-    text-decoration: line-through;
-    text-decoration-color: white;
-    color: rgb(165, 162, 162);
+/* Switched-off filters look struck through and faded */
+.methodButton:not(.activeSetting),
+.pocketButton:not(.activeSetting) {
+  color: var(--text-faint);
+  border-color: var(--border);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-faint);
 }
 
-.methodButton:not(.activeSetting), .pocketButton:not(.activeSetting) {
-    text-decoration: line-through;
-    text-decoration-color: gray;
-    color: gray;
+#pocketContainer,
+#methodContainer {
+  padding-top: 10px;
 }
 
-.methodButton:not(.activeSetting):hover, .pocketButton:not(.activeSetting):hover {
-    text-decoration: line-through;
-    text-decoration-color: rgb(165, 162, 162);
-    color: rgb(165, 162, 162);
-}
-
-#resetCrossedItems:hover {
-    border: 1px solid crimson !important;
-}
+/* ---------- Reset button ---------- */
 
 #resetCrossedItems.clicked {
-    animation: resetAnimation 1.5s forwards;
+  animation: resetAnimation 1.5s forwards;
 }
 
 @keyframes resetAnimation {
-    100% {
-        background-color: crimson;
-    }
+  100% {
+    background-color: var(--danger);
+  }
+}
+
+/* ---------- Hover ---------- */
+
+@media (hover: hover) {
+  /* preview of what clicking will do */
+  #itemsTable table tbody tr:hover {
+    text-decoration: line-through;
+  }
+
+  .methodButton.activeSetting:hover,
+  .pocketButton.activeSetting:hover {
+    text-decoration: line-through;
+    text-decoration-color: white;
+    color: var(--text-muted);
+  }
+
+  .methodButton:not(.activeSetting):hover,
+  .pocketButton:not(.activeSetting):hover {
+    text-decoration: line-through;
+    text-decoration-color: var(--text-muted);
+    color: var(--text-muted);
+    border-color: var(--border-strong);
+  }
+
+  #resetCrossedItems:hover {
+    border-color: var(--danger) !important;
+  }
 }

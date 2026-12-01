@@ -1,97 +1,137 @@
-#movesTableThead th:hover, #movesTableTbody tr:hover {
-    background: rgba(255, 255, 255, 0.2) !important;
-    cursor: pointer;
+/* ==========================================================================
+   movesTable.css: moves list
+   ========================================================================== */
+
+/* Keep the header visible while scrolling a long list */
+#movesTableThead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+#movesTableThead th {
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+  cursor: pointer;
 }
 
 #movesTableThead th.moveID {
-    width: 40px;
+  width: 40px;
 }
+
 #movesTableThead th.move {
-	width: 125px;
+  width: 125px;
 }
+
 #movesTableThead th.type {
-    width: 80px;
+  width: 80px;
 }
+
 #movesTableThead th.split {
-    width: 50px;
+  width: 50px;
 }
+
 #movesTableThead th.power {
-	width: 60px;
+  width: 60px;
 }
+
 #movesTableThead th.accuracy {
-	width: 40px;
+  width: 40px;
 }
+
 #movesTableThead th.PP {
-	width: 40px;
+  width: 40px;
 }
+
 #movesTableThead th.effect {
-	width: 400px;
+  width: 400px;
+}
+
+#movesTableTbody tr {
+  cursor: pointer;
 }
 
 #movesTableTbody .move {
-    font-weight: 700;
-    font-size: 20px;
+  font-weight: 700;
+  font-size: 20px;
 }
 
 #movesTableTbody .description {
-    padding: 6px;
+  padding: 8px 10px;
+  text-align: left;
+  line-height: 1.4;
 }
 
 #movesTableTbody .effect {
-    padding: 5px;
-    font-weight: 700;
+  padding: 5px;
+  font-weight: 700;
+}
+
+#movesTableTbody .powerContainer,
+#movesTableTbody .accuracyContainer,
+#movesTableTbody .PPContainer {
+  font-variant-numeric: tabular-nums;
 }
 
 #movesTable .background {
-    margin: 5px 0px 5px 0px;   
+  margin: 5px 0;
 }
 
-@media 
-only screen and (max-width: 750px) {
-    #movesTableTbody .description {
-        font-size: 17.5px;
-    }
-
-    #movesTableTbody .background {
-        height: 20px !important;
-        width: 50px !important;
-        font-size: 8px;
-    }
+@media (hover: hover) {
+  #movesTableThead th:hover,
+  #movesTableTbody tr:hover {
+    background: var(--hover-bg) !important;
+  }
 }
 
-@media 
-only screen and (max-width: 600px) {
-    #movesTable td, #movesTable tr { 
-        display: block;
-    }
+/* ---------- Responsive ---------- */
 
-    .movesHeader {
-        display: unset !important;
-    }
+@media only screen and (max-width: 750px) {
+  #movesTableTbody .description {
+    font-size: 17.5px;
+  }
 
-    #movesTableTbody .nameContainer {
-        display: inline-block;
-    	width: 27.5%;
-    	box-sizing: border-box;
-    }
-
-    #movesTableTbody .type {
-        display: inline-block;
-    	width: 17.5%;
-    	box-sizing: border-box;
-    }
-
-    #movesTableTbody .split {
-        display: inline-block;
-    	width: 17.5%;
-    	box-sizing: border-box;
-    }
-
-    #movesTableTbody .powerContainer, #movesTableTbody .accuracyContainer, #movesTableTbody .PPContainer {
-    	display: inline-block;
-    	width: 12.5%;
-    	box-sizing: border-box;
-    }
-
+  #movesTableTbody .background {
+    height: 20px !important;
+    width: 50px !important;
+    font-size: 8px;
+  }
 }
 
+/* Below 600px each row turns into a compact card */
+@media only screen and (max-width: 600px) {
+  #movesTable td,
+  #movesTable tr {
+    display: block;
+  }
+
+  .movesHeader {
+    display: unset !important;
+  }
+
+  #movesTableTbody .nameContainer {
+    display: inline-block;
+    width: 27.5%;
+    box-sizing: border-box;
+  }
+
+  #movesTableTbody .type {
+    display: inline-block;
+    width: 17.5%;
+    box-sizing: border-box;
+  }
+
+  #movesTableTbody .split {
+    display: inline-block;
+    width: 17.5%;
+    box-sizing: border-box;
+  }
+
+  #movesTableTbody .powerContainer,
+  #movesTableTbody .accuracyContainer,
+  #movesTableTbody .PPContainer {
+    display: inline-block;
+    width: 12.5%;
+    box-sizing: border-box;
+  }
+}
