@@ -43,8 +43,11 @@
   width: 40px;
 }
 
+/* Header text lines up with the left-aligned effect text below it */
 #movesTableThead th.effect {
   width: 400px;
+  text-align: left;
+  padding-left: 10px;
 }
 
 #movesTableTbody tr {

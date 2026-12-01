@@ -225,12 +225,19 @@ button[type='button']:active {
   user-select: none;
 }
 
+/* Active nav tab: burlywood border. The :hover variant is listed so the
+   generic button hover rule further down can't override it. */
+button[type='button'].activeButton,
+button[type='button'].activeButton:hover {
+  border-color: var(--theme-color);
+}
+
 /* Toggle chips used for settings */
 .setting {
   font-size: 12px !important;
   width: revert !important;
   border: 1px solid var(--theme-color) !important;
-  padding: 6px !important;
+  padding: 7px 11px !important;
   border-radius: 8px !important;
   cursor: pointer;
   user-select: none;
@@ -244,6 +251,13 @@ button[type='button']:active {
 .activeButton,
 .activeSetting {
   background: var(--active-bg) !important;
+}
+
+/* Bigger tap targets on touch screens */
+@media (pointer: coarse) {
+  .setting {
+    padding: 10px 14px !important;
+  }
 }
 
 /* Floating round button */
@@ -291,10 +305,11 @@ thead {
   background: var(--surface-head);
 }
 
+/* No transitions on th or tr on purpose: hover feedback on a dense list
+   should be instant, a fade feels laggy. */
 th {
   padding: 6px 5px;
   font-weight: 700;
-  transition: background-color var(--dur-fast) ease;
 }
 
 .th-sort-asc::after {
@@ -314,7 +329,6 @@ th {
 
 tbody > tr {
   border-bottom: 1px solid var(--border-subtle);
-  transition: background-color var(--dur-fast) ease;
 }
 
 tbody > tr:nth-of-type(even) {

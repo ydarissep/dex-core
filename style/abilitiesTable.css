@@ -23,8 +23,11 @@
   width: 150px;
 }
 
+/* Header text lines up with the left-aligned descriptions below it */
 #abilitiesTableThead th.description {
   width: 400px;
+  text-align: left;
+  padding-left: 12px;
 }
 
 #abilitiesTableTbody tr {

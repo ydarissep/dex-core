@@ -54,6 +54,13 @@
     cursor: pointer;
 }
 
+/* Vertical breathing room: the sprite art fills most of its 64px box,
+   so it needs real padding to stop touching the row edges. */
+#speciesTableTbody td {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
 #speciesTableTbody .nameContainer {
     max-width: 110px;
     font-weight: 700;
