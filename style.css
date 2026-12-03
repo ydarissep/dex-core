@@ -242,9 +242,7 @@ button[type='button'].activeButton:hover {
 /* ---------- Main navigation: quiet tabs, the current one underlined ---------- */
 
 #tableButton {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: block;
   max-width: 640px;
   margin: 4px auto 0;
   border-bottom: 1px solid var(--border-subtle);
