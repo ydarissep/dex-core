@@ -1,14 +1,13 @@
-#trainersTable .setting:hover {
-    background: none;
-}
-
-.trainerSpeciesSprite:hover, #trainersTable .activeSetting {
-    background: rgba(255, 255, 255, 0.2) !important;
-    cursor: pointer;
-}
+/* ==========================================================================
+   trainersTable.css: trainer teams
+   ========================================================================== */
 
 #trainersTable {
     box-shadow: none !important;
+}
+
+#trainersTable .setting:hover {
+    background: none;
 }
 
 #difficultyButtonContainer {
@@ -20,29 +19,7 @@
     margin-bottom: 10px;
 }
 
-.trainerTbody td {
-    text-align: center;
-}
-
-.trainerTbody {
-    text-align: left !important;
-}
-
-#trainersTable > tbody > table > thead > th {
-    display: inline-block !important;
-    width: 33.3%;
-    box-sizing: border-box;
-}
-
-#trainersTable > tbody > table > thead {
-    display: block !important;
-    background: rgba(0, 0, 0, 0.25) !important;
-    font-size: 22px;
-}
-
-.double {
-    color: var(--theme-color);
-}
+/* ---------- One table per trainer ---------- */
 
 #trainersTable > tbody > table {
     display: block !important;
@@ -50,21 +27,53 @@
     width: 930px;
 }
 
+#trainersTable > tbody > table > thead {
+    display: block !important;
+    font-size: 22px;
+    background: rgba(0, 0, 0, 0.25) !important;
+}
+
+#trainersTable > tbody > table > thead > th {
+    display: inline-block !important;
+    box-sizing: border-box;
+    width: 33.3%;
+}
+
 #trainersTable > tbody > table > tbody {
-    width: 100%;
     display: inline-table;
+    width: 100%;
 }
 
 #trainersTable > tbody > table > tbody > td {
-    border: 2px solid rgba(85, 85, 85);
+    display: inline-block !important;
+    box-sizing: border-box;
     width: 16.66%;
+    height: 100%;
     font-size: 16px;
     font-weight: 700;
-    box-sizing: border-box;
-    display: inline-block !important;
-    height: 100%;
     white-space: nowrap;
+    border: 1px solid var(--border);
 }
+
+.trainerTbody {
+    text-align: left !important;
+}
+
+.trainerTbody td {
+    text-align: center;
+}
+
+.trainerName {
+    display: block;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+}
+
+.double {
+    color: var(--theme-color);
+}
+
+/* ---------- Species cards ---------- */
 
 #trainersTable .backgroundSmall {
     width: 32px;
@@ -72,56 +81,18 @@
 
 .trainerSpeciesSprite {
     padding-top: 4px;
-}
-
-.trainerRematchContainer {
-    padding-bottom: 10px;
-    transition: background 0s ease-in-out !important;
-}
-
-.trainerRematchMatch {
-    background: #4CAF50 !important;
-    color: #f1f1f1;
-}
-
-.trainerRematch {
-    width: 50px;
-    margin: 0px 2px 0px 2px;
-    background: #e9e9ed;
-    color: black;
-    border: 1px solid gray;
-    border-radius: 10px;
     cursor: pointer;
 }
 
-.trainerRematch:hover {
-    background: rgba(215, 212, 231, 0.3) !important;
-    color: #f1f1f1;
+#trainersTable .activeSetting {
+    background: var(--active-bg) !important;
+    cursor: pointer;
 }
 
-.activeRematch {
-    background: rgba(215, 212, 231, 0.075) !important;
-    color: #f1f1f1;
-}
-
-.activeRematch.trainerRematchMatch {
-    background: rgba(215, 212, 231, 0.075) !important;
-    border-color: green;
-    color: #4CAF50 !important;
-}
-
-.trainerRematch.trainerRematchMatch {
-    color: #f1f1f1;
-}
-
-.trainerRematch.trainerRematchMatch:hover {
-    border-color: green;
-    color: #4CAF50;
-}
-
-.trainerName {
-    display: block;
-    margin-bottom: 10px;
+@media (hover: hover) {
+    .trainerSpeciesSprite:hover {
+        background: var(--hover-bg) !important;
+    }
 }
 
 .trainerSpeciesAbility {
@@ -131,8 +102,8 @@
 .trainerSpeciesEVsIVsMainContainer {
     margin: 0px;
     padding: 0px 0px 3px 0px;
-    border-top: 2px solid #c7c7c7;
-    border-bottom: 2px solid #c7c7c7;
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
     border-left: none;
     border-right: none;
 }
@@ -142,24 +113,81 @@
 }
 
 .trainerSpeciesEVsIVsContainer {
-    display: inline-block; width: 16.66%;
-    box-sizing: border-box; font-size: 13.5px;
+    display: inline-block;
+    box-sizing: border-box;
+    width: 16.66%;
+    font-size: 13.5px;
     letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
 }
 
 .trainerSpeciesMovesContainer {
-    text-align: left;
-    /*display: inline-block;*/
-    padding: 5px 0px 3px 3px;
     height: 88px;
+    padding: 5px 0px 3px 3px;
+    text-align: left;
 }
 
 .trainerSpeciesMoveName {
     padding-left: 3px;
 }
 
-@media 
-only screen and (max-width: 1000px) {
+/* ---------- Rematch buttons ----------
+   Order matters here: later rules intentionally override earlier ones. */
+
+.trainerRematchContainer {
+    padding-bottom: 10px;
+}
+
+.trainerRematchMatch {
+    background: var(--success) !important;
+    color: var(--text);
+}
+
+.trainerRematch {
+    width: 50px;
+    margin: 0px 2px 0px 2px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition:
+        background-color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease,
+        color var(--dur-fast) ease;
+}
+
+@media (hover: hover) {
+    .trainerRematch:hover {
+        background: rgba(255, 255, 255, 0.2) !important;
+        color: var(--text);
+    }
+}
+
+.activeRematch {
+    background: var(--surface-subtle) !important;
+    border-color: var(--theme-color);
+    color: var(--text);
+}
+
+.activeRematch.trainerRematchMatch {
+    background: var(--surface-subtle) !important;
+    border-color: var(--success);
+    color: #81c784 !important;
+}
+
+@media (hover: hover) {
+    .trainerRematch.trainerRematchMatch:hover {
+        border-color: var(--success);
+        color: #81c784;
+    }
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media only screen and (max-width: 1000px) {
     #trainersTable > tbody > table {
         width: unset;
     }
@@ -169,30 +197,27 @@ only screen and (max-width: 1000px) {
     }
 }
 
-@media 
-only screen and (max-width: 800px) {
+@media only screen and (max-width: 800px) {
     #trainersTable > tbody > table > tbody > td {
         width: 20%;
     }
 }
 
-@media 
-only screen and (max-width: 700px) {
+@media only screen and (max-width: 700px) {
     #trainersTable > tbody > table > tbody > td {
         width: 25%;
     }
 }
 
-@media 
-only screen and (max-width: 550px) {
+@media only screen and (max-width: 550px) {
     #trainersTable > tbody > table > tbody > td {
         width: 33.33%;
     }
 }
 
-@media 
-only screen and (max-width: 400px) {
-    .trainerSpeciesStat, .trainerSpeciesIVs {
+@media only screen and (max-width: 400px) {
+    .trainerSpeciesStat,
+    .trainerSpeciesIVs {
         font-size: 14px;
     }
 
@@ -213,8 +238,7 @@ only screen and (max-width: 400px) {
     }
 }
 
-@media 
-only screen and (max-width: 359px) {
+@media only screen and (max-width: 359px) {
     .trainerSpeciesItem {
         font-size: initial !important;
     }
@@ -224,8 +248,7 @@ only screen and (max-width: 359px) {
     }
 }
 
-@media 
-only screen and (max-width: 335px) {
+@media only screen and (max-width: 335px) {
     .trainersSpeciesMoveType {
         display: none !important;
     }
