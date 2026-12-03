@@ -68,74 +68,84 @@
     <div id="speciesPanelMainContainer" class="hide flex">
     <div id="speciesPanelContainer" class="flex flexColumn">
         <div id="speciesPanelHistoryContainer"></div>
-        <div id="speciesPanelSubcontainer1">
-          <span id="speciesName"></span>
-          <span id="speciesID"></span>
-          <input type="search" id="speciesPanelInputSpecies" list="speciesPanelInputSpeciesDataList">
-          <datalist id="speciesPanelInputSpeciesDataList"></datalist>
-        </div>
-        <div id="shinyContainer" class="hide">
-          <div id="shinyToggle">
-            <img src="https://raw.githubusercontent.com/ydarissep/dex-core/main/sprites/shiny.png">
-          </div>
-        </div>
-        <div id="speciesPanelSubcontainer2" class="flex">
-          <img id="speciesSprite">
-          <div id="speciesPanelSubcontainer3">
-            <div id="speciesTypesMainContainer">
-              <span id="speciesTypesText" class="speciesPanelText">Types:</span>
-              <div id="speciesTypesContainer" class="flex speciesPanelTextPadding">
-                <span id="speciesType1"></span>
-                <span id="speciesType2"></span>
-                <span id="speciesType3"></span>
-              </div>
-            </div>
-            <div id="speciesPanelMiscMainContainer" class="speciesPanelText">Misc:
-              <div id="speciesPaneMiscContainer">
-                <button id="speciesPanelLocationsButton" type="button" class="speciesPanelMiscButton">Locations</button>
-                <button id="speciesPanelInfoButton" type="button" class="speciesPanelMiscButton">Info</button>
+
+        <!-- Hero: sprite, name, types, shortcuts, species search -->
+        <section id="speciesHero">
+          <div id="speciesSpriteStage">
+            <img id="speciesSprite" alt="">
+            <div id="shinyContainer" class="hide">
+              <div id="shinyToggle" role="button" aria-label="Toggle shiny sprite" title="Toggle shiny sprite">
+                <img src="https://raw.githubusercontent.com/ydarissep/dex-core/main/sprites/shiny.png" alt="">
               </div>
             </div>
           </div>
-        </div>
-        <div id="speciesAbilitiesMainContainer" class="speciesPanelTextPadding">
-              <span id="speciesAbilitiesText" class="speciesPanelText">Abilities:</span>
-              <div id="speciesAbilitiesContainer" class="speciesPanelTextPadding">
-                <span id="speciesAbilities"></span>
+
+          <div id="speciesIdentity">
+            <h2 id="speciesPanelSubcontainer1">
+              <span id="speciesName"></span>
+              <span id="speciesID"></span>
+            </h2>
+            <div id="speciesTypesContainer">
+              <span id="speciesType1"></span>
+              <span id="speciesType2"></span>
+              <span id="speciesType3"></span>
+            </div>
+            <div id="speciesPaneMiscContainer">
+              <button id="speciesPanelLocationsButton" type="button" class="speciesPanelMiscButton">Locations</button>
+              <button id="speciesPanelInfoButton" type="button" class="speciesPanelMiscButton">Info</button>
+            </div>
+          </div>
+
+          <div id="speciesSearch">
+            <input type="search" id="speciesPanelInputSpecies" list="speciesPanelInputSpeciesDataList" placeholder="Search species" autocomplete="off" aria-label="Search species">
+            <datalist id="speciesPanelInputSpeciesDataList"></datalist>
+          </div>
+        </section>
+
+        <!-- Abilities | base stats -->
+        <div id="speciesPanelData">
+          <div id="speciesPanelAbilitiesColumn">
+            <div id="speciesAbilitiesMainContainer">
+              <h3 id="speciesAbilitiesText" class="speciesPanelText">Abilities:</h3>
+              <div id="speciesAbilities"></div>
+            </div>
+            <div id="speciesInnatesMainContainer" class="hide">
+              <h3 id="speciesInnatesText" class="speciesPanelText">Innates:</h3>
+              <div id="speciesInnates"></div>
+            </div>
+          </div>
+
+          <div id="speciesBaseStatsGraphContainer">
+            <h3 class="speciesPanelText">Base stats:</h3>
+            <div id="statsSection">
+              <div id="statsNames">
+                <p><span>HP</span><span class="statsGraphHeader"></span></p>
+                <p><span>Atk</span><span class="statsGraphHeader"></span></p>
+                <p><span>Def</span><span class="statsGraphHeader"></span></p>
+                <p><span>SpA</span><span class="statsGraphHeader"></span></p>
+                <p><span>SpD</span><span class="statsGraphHeader"></span></p>
+                <p><span>Spe</span><span class="statsGraphHeader"></span></p>
+                <p><span>BST</span><span class="statsGraphHeader"></span></p>
+              </div>
+              <div id="statsGraph">
+                <div id="statsGraphHP"></div>
+                <div id="statsGraphAttack"></div>
+                <div id="statsGraphDefense"></div>
+                <div id="statsGraphSpAttack"></div>
+                <div id="statsGraphSpDefense"></div>
+                <div id="statsGraphSpeed"></div>
+                <div id="statsGraphBST"></div>
               </div>
             </div>
-            <div id="speciesInnatesMainContainer" class="hide speciesPanelTextPadding">
-              <span id="speciesInnatesText" class="speciesPanelText">Innates:</span>
-              <div id="speciesInnatesContainer" class="speciesPanelTextPadding">
-                <span id="speciesInnates"></span>
-              </div>
-            </div>
-        <div id="speciesBaseStatsGraphContainer" class="flex">
-          <section id="statsSection" class="flex">
-            <div id="statsNames">
-              <p>HP:<span class="statsGraphHeader"></span></p>
-              <p>Atk:<span class="statsGraphHeader"></span></p>
-              <p>Def:<span class="statsGraphHeader"></span></p>
-              <p>SpA:<span class="statsGraphHeader"></span></p>
-              <p>SpD:<span class="statsGraphHeader"></span></p>
-              <p>Spe:<span class="statsGraphHeader"></span></p>
-              <p>BST:<span class="statsGraphHeader"></span></p>
-            </div>
-            <div id="statsGraph">
-              <div id="statsGraphHP"></div>
-              <div id="statsGraphAttack"></div>
-              <div id="statsGraphDefense"></div>
-              <div id="statsGraphSpAttack"></div>
-              <div id="statsGraphSpDefense"></div>
-              <div id="statsGraphSpeed"></div>
-              <div id="statsGraphBST"></div>
-            </div>
-          </section>
+          </div>
         </div>
-        <div id="speciesChangesContainer" class="hide">
-          <div id="speciesChangesText" class="speciesPanelText">Changes:</div>
-          <div id="speciesChanges" class="speciesPanelTextPadding"></div>
-        </div>
+
+        <!-- Stat, ability and type changes (filled in by the JS, hidden when empty) -->
+        <section id="speciesChangesContainer" class="hide">
+          <h3 id="speciesChangesText" class="speciesPanelText">Changes:</h3>
+          <div id="speciesChanges"></div>
+        </section>
+
         <div id="speciesEvolutionsMainContainer">
           <div id="speciesEvolutionsText" class="speciesPanelText">Evolution:</div>
           <table id="speciesEvoTableContainer"><tbody><tr id="speciesEvoTable"></tr></tbody></table>

@@ -1,59 +1,32 @@
-/* ==========================================================================
-   abilitiesTable.css: abilities list
-   ========================================================================== */
-
-/* Keep the header visible while scrolling a long list */
-#abilitiesTableThead {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-}
-
-#abilitiesTableThead th {
-  border-bottom: 1px solid var(--border);
-  user-select: none;
-  cursor: pointer;
-}
-
-#abilitiesTableThead th.abilityID {
-  width: 40px;
-}
-
-#abilitiesTableThead th.ability {
-  width: 150px;
-}
-
-/* Header text lines up with the left-aligned descriptions below it */
-#abilitiesTableThead th.description {
-  width: 400px;
-  text-align: left;
-  padding-left: 12px;
-}
-
-#abilitiesTableTbody tr {
-  cursor: pointer;
+#abilitiesTableThead th:hover, #abilitiesTableTbody tr:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    cursor: pointer;
 }
 
 #abilitiesTableTbody .ability {
-  font-weight: 700;
-  font-size: 20px;
+    font-weight: 700;
+	font-size: 20px;
+}
+
+#abilitiesTableThead th.abilityID {
+	width: 40px;
+}
+
+#abilitiesTableThead th.ability {
+	width: 150px;
+}
+
+#abilitiesTableThead th.description {
+	width: 400px;
 }
 
 #abilitiesTableTbody .description {
-  padding: 10px 12px;
-  text-align: left;
-  line-height: 1.4;
+	padding: 8px;
 }
 
-@media (hover: hover) {
-  #abilitiesTableThead th:hover,
-  #abilitiesTableTbody tr:hover {
-    background: var(--hover-bg) !important;
-  }
-}
-
-@media only screen and (max-width: 400px) {
-  #abilitiesTableTbody .description {
-    font-size: 16.5px;
-  }
+@media 
+only screen and (max-width: 400px) {
+	#abilitiesTableTbody .description {
+		font-size: 16.5px;
+	}
 }
