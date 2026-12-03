@@ -22,7 +22,7 @@ table[id*="ITEM_"] {
 }
 
 .itemName {
-  color: ghostwhite;
+  color: var(--text);
   font-size: 25px;
   line-height: 1.2;
 }
@@ -49,14 +49,14 @@ table[id*="ITEM_"] {
 
 .pocketButton,
 .methodButton {
-  margin: 1px;
-  padding: 3px 8px;
+  margin: 2px;
+  padding: 4px 12px;
   font-family: inherit;
-  font-size: 13px !important;
+  font-size: 14px !important;
   color: var(--text);
-  background: var(--surface-input);
-  border: 2px solid var(--border-strong);
-  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition:
     background-color var(--dur-fast) ease,
@@ -64,9 +64,10 @@ table[id*="ITEM_"] {
     color var(--dur-fast) ease;
 }
 
+/* On = green, like every other toggle */
 .pocketButton.activeSetting,
 .methodButton.activeSetting {
-  border-color: var(--theme-color);
+  border-color: var(--success);
 }
 
 /* Switched-off filters look struck through and faded */

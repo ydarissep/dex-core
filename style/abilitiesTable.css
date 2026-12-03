@@ -9,10 +9,18 @@
   z-index: 5;
 }
 
+/* Quiet header: the data leads, the sorted column lights up */
 #abilitiesTableThead th {
+  font-size: 15px;
+  color: var(--text-muted);
   border-bottom: 1px solid var(--border);
   user-select: none;
   cursor: pointer;
+}
+
+/* A hairline edge so the table doesn't dissolve into the page */
+#abilitiesTable {
+  outline: 1px solid var(--border-subtle);
 }
 
 #abilitiesTableThead th.abilityID {
@@ -49,6 +57,10 @@
   #abilitiesTableThead th:hover,
   #abilitiesTableTbody tr:hover {
     background: var(--hover-bg) !important;
+  }
+
+  #abilitiesTableThead th:hover {
+    color: var(--text);
   }
 }
 

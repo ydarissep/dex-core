@@ -9,10 +9,18 @@
     z-index: 5;
 }
 
+/* Quiet header: the data leads, the sorted column lights up */
 #speciesTableThead th {
+    font-size: 15px;
+    color: var(--text-muted);
     border-bottom: 1px solid var(--border);
     user-select: none;
     cursor: pointer;
+}
+
+/* A hairline edge so the table doesn't dissolve into the page */
+#speciesTable {
+    outline: 1px solid var(--border-subtle);
 }
 
 #speciesTableThead th.ID {
@@ -71,6 +79,15 @@
     margin: 2px 0px 2px 0px;
 }
 
+/* Names lead; IDs and abilities sit back */
+#speciesTableTbody .ID,
+#speciesTableTbody .abilities,
+#speciesTableTbody .innates,
+#speciesTableTbody .abilities .hyperlink,
+#speciesTableTbody .innates .hyperlink {
+    color: var(--text-muted);
+}
+
 /* Numbers line up in columns; the total stands out slightly */
 .baseHPContainer,
 .baseAttackContainer,
@@ -90,6 +107,10 @@
     #speciesTableThead th:hover,
     #speciesTableTbody tr:hover {
         background: var(--hover-bg) !important;
+    }
+
+    #speciesTableThead th:hover {
+        color: var(--text);
     }
 }
 
@@ -174,7 +195,7 @@
     #speciesTableTbody .background {
         height: 20px !important;
         width: 50px !important;
-        font-size: 8px;
+        font-size: 10px;
     }
 }
 

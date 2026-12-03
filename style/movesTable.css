@@ -9,10 +9,18 @@
   z-index: 5;
 }
 
+/* Quiet header: the data leads, the sorted column lights up */
 #movesTableThead th {
+  font-size: 15px;
+  color: var(--text-muted);
   border-bottom: 1px solid var(--border);
   user-select: none;
   cursor: pointer;
+}
+
+/* A hairline edge so the table doesn't dissolve into the page */
+#movesTable {
+  outline: 1px solid var(--border-subtle);
 }
 
 #movesTableThead th.moveID {
@@ -76,6 +84,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Name, type and power lead; the rest sits back */
+#movesTableTbody .accuracyContainer,
+#movesTableTbody .PPContainer {
+  color: var(--text-muted);
+}
+
 #movesTable .background {
   margin: 5px 0;
 }
@@ -84,6 +98,10 @@
   #movesTableThead th:hover,
   #movesTableTbody tr:hover {
     background: var(--hover-bg) !important;
+  }
+
+  #movesTableThead th:hover {
+    color: var(--text);
   }
 }
 
@@ -97,7 +115,7 @@
   #movesTableTbody .background {
     height: 20px !important;
     width: 50px !important;
-    font-size: 8px;
+    font-size: 10px;
   }
 }
 
