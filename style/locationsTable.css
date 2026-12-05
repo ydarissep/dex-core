@@ -4,8 +4,8 @@
 
 .locationTable {
   display: block !important;
-  margin-bottom: 100px;
-  width: 1250px;
+  margin-bottom: 72px;
+  width: 100%;
 }
 
 .locationTableThead {
@@ -13,9 +13,45 @@
   background: none;
 }
 
+/* a little air between the Strategy button above and the first location */
+#locationsTableTbody > .locationTable:first-child {
+  margin-top: 24px;
+}
+
+/* The location name sits on a small framed plaque, like the in-game map banner */
+.locationTableThead h1 {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: calc(100vw - 40px);
+  margin: 0 0 20px;
+  padding: 9px 26px 10px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  background: #211e1a;
+  background: linear-gradient(#2b2721, #211e1a);
+  border: 1px solid rgba(222, 184, 135, 0.5);
+  border: 1px solid color-mix(in srgb, var(--theme-color) 50%, transparent);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 3px #1c1a17,
+    inset 0 0 0 4px rgba(222, 184, 135, 0.2);
+  box-shadow:
+    inset 0 0 0 3px #1c1a17,
+    inset 0 0 0 4px color-mix(in srgb, var(--theme-color) 20%, transparent);
+}
+
+/* The method columns sit in one flexible row: as many as fit, wrapping only when
+   they would get too narrow (min-width below). No fixed limit per row. */
 .locationTableTbody {
-  display: inline-table !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px 0;
   width: 100%;
+  padding-left: 1px; /* room for the 1px overlap between columns */
 }
 
 /* ---------- One column per method ---------- */
@@ -23,19 +59,86 @@
 .methodTable {
   display: inline-block !important;
   box-sizing: border-box;
-  width: 20%;
-  height: 100%;
-  font-weight: 700;
-  border: 1px solid var(--border);
+  flex: 1 1 0;
+  min-width: 170px;
+  max-width: min(20%, 250px); /* same width as before for up to five methods */
+  font-weight: 400;
+  border: 1px solid var(--border-subtle);
+  margin: 0 0 0 -1px; /* overrides the global table { margin: auto }; the -1px makes neighbours share one hairline */
+}
+
+/* a location with a single method keeps a fixed card width */
+.locationFixed .methodTable {
+  flex: 0 0 250px;
+  min-width: 0;
+  max-width: none;
+}
+
+/* Each encounter type gets a muted colour: a thin top edge and a faint tint in the header.
+   The JS gives every method table an id of location + method, so we match on the method name.
+   Unknown methods stay neutral. Later rules win, so keep the general ones first. */
+.methodTable {
+  --accent: var(--text-faint);
+}
+
+.methodTable[id$="Land"],
+.methodTable[id*="Land " i],
+.methodTable[id*="LandMorning" i],
+.methodTable[id*="LandDay" i],
+.methodTable[id*="LandEvening" i],
+.methodTable[id*="LandDusk" i],
+.methodTable[id*="LandDawn" i],
+.methodTable[id*="LandNight" i] {
+  --accent: var(--label-green);
+}
+
+.methodTable[id*="Surfing" i] {
+  --accent: #78b4ee;
+}
+
+.methodTable[id*="Old Rod" i],
+.methodTable[id*="Good Rod" i],
+.methodTable[id*="Super Rod" i] {
+  --accent: var(--label-cyan);
+}
+
+.methodTable[id*="Honey" i] {
+  --accent: var(--label-yellow);
+}
+
+.methodTable[id*="Rock Smash" i],
+.methodTable[id*="Headbutt" i] {
+  --accent: #d2a679;
+}
+
+.methodTable[id*="Sprouted" i],
+.methodTable[id*="Taller" i],
+.methodTable[id*="Flowering" i],
+.methodTable[id*="Berries" i] {
+  --accent: var(--label-pink);
+}
+
+.methodTable[id*="Raid" i],
+.methodTable[id*="Hidden" i],
+.methodTable[id*="Shard" i],
+.methodTable[id*="Gift" i] {
+  --accent: var(--label-lilac);
 }
 
 .methodTableThead {
   display: inline-table !important;
   width: 100%;
-  height: 75px;
-  font-size: 25px;
+  height: 64px;
+  font-size: 20px;
   font-weight: 700;
   cursor: default !important;
+  background: var(--surface-head);
+  background: linear-gradient(
+    color-mix(in srgb, var(--accent) 10%, var(--surface-head)),
+    var(--surface-head)
+  );
+  box-shadow: inset 0 3px 0 var(--accent);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .methodTableTbody {
@@ -46,6 +149,10 @@
 #locationsTable table,
 #locationsTable {
   box-shadow: none !important;
+}
+
+#locationsTable {
+  width: 100%;
 }
 
 #locationsTable .miniSprite3 {
@@ -65,20 +172,34 @@
 }
 
 .locationSprite {
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   image-rendering: pixelated;
+}
+
+.locationSpeciesName,
+.locationSpeciesNameHidden {
+  font-weight: 700;
 }
 
 .locationRarity,
 .locationRarityHidden {
+  font-weight: 700;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
+/* The JS tints the percentage from red to green with an inline hsl() colour.
+   Keep that signal but pull it toward the softer palette used everywhere else. */
+.locationRarity[style],
+.locationRarityHidden[style] {
+  filter: saturate(0.7) brightness(1.3);
+}
+
 .locationRarity {
   padding-left: 5px;
-  font-size: 17px !important;
+  padding-right: 4px;
+  font-size: 16px !important;
 }
 
 @media (hover: hover) {
@@ -89,20 +210,6 @@
 
 /* ---------- Responsive ---------- */
 
-@media only screen and (max-width: 1275px) {
-  .locationTable {
-    width: unset !important;
-  }
-
-  #locationsTable {
-    width: 100%;
-  }
-
-  .locationFixed .methodTable {
-    width: 250px;
-  }
-}
-
 @media only screen and (max-width: 950px) {
   .locationScale .locationSpeciesName {
     font-size: 15px !important;
@@ -110,6 +217,10 @@
 }
 
 @media only screen and (max-width: 875px) {
+  .methodTable {
+    min-width: 125px;
+  }
+
   .locationScale .locationSpriteContainer {
     width: 100% !important;
   }
@@ -135,6 +246,19 @@
 }
 
 @media only screen and (max-width: 650px) {
+  .locationTableThead h1 {
+    padding: 8px 18px 9px;
+    font-size: 20px;
+  }
+
+  .methodTable {
+    min-width: 60px;
+  }
+
+  .locationFixed .methodTable {
+    min-width: 0;
+  }
+
   .locationScale .locationRarity {
     display: none;
   }
