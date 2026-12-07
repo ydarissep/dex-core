@@ -5,39 +5,39 @@
 /* ---------- Overlay and main container ---------- */
 
 #overlaySpeciesPanel {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9000;
-  overflow-y: scroll;
-  overscroll-behavior: contain;
-  background-color: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(3px);
+display: none;
+position: fixed;
+inset: 0;
+z-index: 9000;
+overflow-y: scroll;
+overscroll-behavior: contain;
+background-color: rgba(0, 0, 0, 0.6);
+backdrop-filter: blur(3px);
 }
 
 #speciesPanelMainContainer {
-  justify-content: center;
-  max-width: min(1000px, 90%);
-  margin: auto;
-  background: var(--surface-panel);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+justify-content: center;
+max-width: min(1000px, 90%);
+margin: auto;
+background: var(--surface-panel);
+border: 1px solid var(--border-strong);
+border-radius: var(--radius-lg);
+box-shadow: var(--shadow-lg);
 }
 
 /* ---------- Sprite history (the row of form/shiny buttons) ---------- */
 
 #speciesPanelHistoryContainer {
-  margin: 10px 0px 5px 0px;
-  user-select: none;
+margin: 10px 0px 5px 0px;
+user-select: none;
 }
 
 #speciesPanelHistoryContainer.speciesPanelHistorySticky {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--surface-panel);
-  box-shadow: 0 8px 12px -10px rgba(0, 0, 0, 0.8);
+position: sticky;
+top: 0;
+z-index: 100;
+background: var(--surface-panel);
+box-shadow: 0 8px 12px -10px rgba(0, 0, 0, 0.8);
 }
 
 .historyAnimation {
@@ -135,9 +135,9 @@
  * ========================================================================== */
 
 #speciesPanelContainer {
-  --gutter: 20px;
-  width: 100%;
-  min-width: 0;
+--gutter: 20px;
+width: 100%;
+min-width: 0;
 }
 
 /* ---------- Section headings ---------- */
@@ -170,17 +170,17 @@
 
 #speciesPanelData .speciesPanelText,
 #speciesChangesContainer .speciesPanelText {
-  margin-bottom: 10px;
+margin-bottom: 10px;
 }
 
 /* ---------- Hero: sprite, name, types, shortcuts, search ---------- */
 
 #speciesHero {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas:
-    "stage  identity"
-    "search search";
+display: grid;
+grid-template-columns: auto minmax(0, 1fr);
+grid-template-areas:
+"stage  identity"
+"search search";
   align-items: start;
   gap: 14px 18px;
   padding: 18px var(--gutter) 22px;
@@ -189,278 +189,278 @@
 
 /* The sprite sits on a small stage: a faint dot grid and a ground shadow */
 #speciesSpriteStage {
-  grid-area: stage;
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 112px;
-  height: 112px;
-  border-radius: var(--radius-md);
-  background:
-    radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.1), transparent 65%),
-    radial-gradient(circle, rgba(255, 255, 255, 0.09) 1px, transparent 1.6px) 0 0 / 8px 8px,
-    #141417;
-  box-shadow:
-    inset 0 0 0 1px var(--border-subtle),
-    inset 0 -16px 24px -14px rgba(0, 0, 0, 0.55);
+grid-area: stage;
+position: relative;
+display: grid;
+place-items: center;
+width: 112px;
+height: 112px;
+border-radius: var(--radius-md);
+background:
+radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.1), transparent 65%),
+radial-gradient(circle, rgba(255, 255, 255, 0.09) 1px, transparent 1.6px) 0 0 / 8px 8px,
+#141417;
+box-shadow:
+inset 0 0 0 1px var(--border-subtle),
+inset 0 -16px 24px -14px rgba(0, 0, 0, 0.55);
 }
 
 #speciesSpriteStage::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 12px;
-  width: 64%;
-  height: 10px;
-  transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), transparent);
+content: "";
+position: absolute;
+left: 50%;
+bottom: 12px;
+width: 64%;
+height: 10px;
+transform: translateX(-50%);
+background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), transparent);
 }
 
 #speciesSprite {
-  position: relative;
-  z-index: 1;
-  width: 96px;
-  height: 96px;
-  padding: 0;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+position: relative;
+z-index: 1;
+width: 96px;
+height: 96px;
+padding: 0;
+image-rendering: pixelated;
+filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
 }
 
 /* Shiny toggle: a small round button in the corner of the stage */
 #shinyContainer {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  z-index: 2;
-  margin: 0;
+position: absolute;
+top: 6px;
+right: 6px;
+z-index: 2;
+margin: 0;
 }
 
 #shinyToggle {
-  position: relative;
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border: 1.5px solid var(--border-strong);
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.5);
-  cursor: pointer;
-  user-select: none;
-  transition: border-color var(--dur-fast) ease-in-out;
+position: relative;
+display: grid;
+place-items: center;
+box-sizing: border-box;
+width: 26px;
+height: 26px;
+padding: 0;
+border: 1.5px solid var(--border-strong);
+border-radius: 50%;
+background: rgba(0, 0, 0, 0.5);
+cursor: pointer;
+user-select: none;
+transition: border-color var(--dur-fast) ease-in-out;
 }
 
 /* a bigger touch target than the visible 26px */
 #shinyToggle::before {
-  content: "";
-  position: absolute;
-  inset: -9px;
+content: "";
+position: absolute;
+inset: -9px;
 }
 
 #shinyToggle img {
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
+width: 16px;
+height: 16px;
+object-fit: contain;
 }
 
 #shinyToggle.toggled {
-  border-color: var(--success) !important;
+border-color: var(--success) !important;
 }
 
 @media (hover: hover) {
   #shinyToggle:hover:not(.toggled) {
-    border-color: var(--theme-color) !important;
+  border-color: var(--theme-color) !important;
   }
 }
 
 /* Name, types, shortcuts */
 #speciesIdentity {
-  grid-area: identity;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  min-width: 0;
+grid-area: identity;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 10px;
+min-width: 0;
 }
 
 #speciesPanelSubcontainer1 {
-  margin: 0;
-  padding: 0;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
+margin: 0;
+padding: 0;
+font-size: 28px;
+font-weight: 700;
+line-height: 1.1;
+overflow-wrap: anywhere;
 }
 
 #speciesName {
-  font-size: inherit !important;
+font-size: inherit !important;
 }
 
 #speciesID {
-  margin-left: 8px;
-  font-size: 17px !important;
-  font-weight: 400;
-  color: var(--text-faint);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+margin-left: 8px;
+font-size: 17px !important;
+font-weight: 400;
+color: var(--text-faint);
+font-variant-numeric: tabular-nums;
+white-space: nowrap;
 }
 
 #speciesTypesContainer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 0;
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+padding: 0;
 }
 
 #speciesTypesContainer .background {
-  width: 72px;
-  height: 25px;
-  margin: 0;
-  font-size: 12px;
-  border-radius: 6px;
+width: 72px;
+height: 25px;
+margin: 0;
+font-size: 12px;
+border-radius: 6px;
 }
 
 #speciesPaneMiscContainer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 0;
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+padding: 0;
 }
 
 #speciesPaneMiscContainer .speciesPanelMiscButton {
-  width: auto !important;
-  margin: 0;
-  padding: 6px 14px;
-  font-size: 15px;
-  color: var(--text);
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
+width: auto !important;
+margin: 0;
+padding: 6px 14px;
+font-size: 15px;
+color: var(--text);
+background: var(--surface-subtle);
+border: 1px solid var(--border);
+border-radius: var(--radius-pill);
 }
 
 @media (hover: hover) {
   #speciesPaneMiscContainer .speciesPanelMiscButton:hover {
-    background: var(--hover-bg);
-    border-color: var(--border-strong);
+  background: var(--hover-bg);
+  border-color: var(--border-strong);
   }
 }
 
 /* Search */
 #speciesSearch {
-  grid-area: search;
-  min-width: 0;
+grid-area: search;
+min-width: 0;
 }
 
 #speciesPanelInputSpecies {
-  width: 100%;
-  height: 38px;
+width: 100%;
+height: 38px;
 }
 
 /* ---------- Abilities | base stats ---------- */
 
 #speciesPanelData {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin: 0 var(--gutter);
-  border-top: 1px solid var(--border-subtle);
-  text-align: left;
+display: grid;
+grid-template-columns: minmax(0, 1fr);
+margin: 0 var(--gutter);
+border-top: 1px solid var(--border-subtle);
+text-align: left;
 }
 
 #speciesPanelAbilitiesColumn {
-  min-width: 0;
-  padding: 18px 0 20px;
+min-width: 0;
+padding: 18px 0 20px;
 }
 
 #speciesBaseStatsGraphContainer {
-  min-width: 0;
-  padding: 18px 0 22px;
-  border-top: 1px solid var(--border-subtle);
+min-width: 0;
+padding: 18px 0 22px;
+border-top: 1px solid var(--border-subtle);
 }
 
 #speciesAbilitiesMainContainer,
 #speciesInnatesMainContainer {
-  padding: 0;
+padding: 0;
 }
 
 #speciesInnatesMainContainer {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-subtle);
+margin-top: 18px;
+padding-top: 16px;
+border-top: 1px solid var(--border-subtle);
 }
 
 #speciesAbilities,
 #speciesInnates {
-  padding: 0;
+padding: 0;
 }
 
 /* One ability per block: the name, then what it does */
 #speciesAbilities > div,
 #speciesInnates > div {
-  display: block;
-  margin-bottom: 12px;
+display: block;
+margin-bottom: 12px;
 }
 
 #speciesAbilities > div:last-child,
 #speciesInnates > div:last-child {
-  margin-bottom: 0;
+margin-bottom: 0;
 }
 
 #speciesAbilities .hyperlink,
 #speciesInnates .hyperlink {
-  font-size: 19px;
-  font-weight: 700;
+font-size: 19px;
+font-weight: 700;
 }
 
 #speciesAbilities .speciesPanelAbilitiesDescriptionPadding,
 #speciesInnates .speciesPanelAbilitiesDescriptionPadding {
-  display: block;
-  padding: 0;
-  margin-top: 2px;
-  font-size: 16.5px;
-  color: var(--text-muted);
+display: block;
+padding: 0;
+margin-top: 2px;
+font-size: 16.5px;
+color: var(--text-muted);
 }
 
 /* The hidden ability (the JS gives its name the "bold" class) gets a tag */
 #speciesAbilities .hyperlink.bold::after {
-  content: "Hidden";
-  display: inline-block;
-  margin-left: 8px;
-  padding: 0 8px;
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 18px;
-  letter-spacing: 0.02em;
-  vertical-align: 2px;
-  color: var(--theme-color);
-  background: color-mix(in srgb, var(--theme-color) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--theme-color) 55%, transparent);
-  border-radius: var(--radius-pill);
+content: "Hidden";
+display: inline-block;
+margin-left: 8px;
+padding: 0 8px;
+font-size: 12.5px;
+font-weight: 700;
+line-height: 18px;
+letter-spacing: 0.02em;
+vertical-align: 2px;
+color: var(--theme-color);
+background: color-mix(in srgb, var(--theme-color) 14%, transparent);
+border: 1px solid color-mix(in srgb, var(--theme-color) 55%, transparent);
+border-radius: var(--radius-pill);
 }
 
 /* ---------- Base stats ---------- */
 
 #statsSection {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 0;
+display: flex;
+align-items: flex-start;
+gap: 14px;
+padding: 0;
 }
 
 #statsNames {
-  display: grid;
-  flex: none;
-  width: 86px;
-  font-size: 16px;
+display: grid;
+flex: none;
+width: 86px;
+font-size: 16px;
 }
 
 #statsNames p {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 30px;
-  margin: 0;
-  color: var(--text-muted);
+display: flex;
+justify-content: space-between;
+align-items: center;
+height: 30px;
+margin: 0;
+color: var(--text-muted);
 }
 
 .statsGraphHeader {
@@ -470,65 +470,65 @@
 }
 
 #statsGraph {
-  position: relative;
-  display: grid;
-  flex: 0 1 200px;
-  min-width: 0;
+position: relative;
+display: grid;
+flex: 0 1 200px;
+min-width: 0;
 }
 
 /* a faint tick at a base stat of 100 (the BST bar is drawn at 1/6 scale, so 600 lands here too) */
 #statsGraph::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 39.2157%;
-  width: 1px;
-  z-index: -1;
-  background: var(--border);
-  pointer-events: none;
+content: "";
+position: absolute;
+top: 0;
+bottom: 0;
+left: 39.2157%;
+width: 1px;
+z-index: -1;
+background: var(--border);
+pointer-events: none;
 }
 
 /* each row is 30px tall: 14px bar + 8px above and below (grid margins don't collapse) */
 #statsGraph > div {
-  height: 14px;
-  margin: 8px 0;
-  border-radius: 7px;
-  filter: opacity(90%);
-  transition: width 0.35s var(--ease);
+height: 14px;
+margin: 8px 0;
+border-radius: 7px;
+filter: opacity(90%);
+transition: width 0.35s var(--ease);
 }
 
 /* the total sits a little apart from the six stats */
 #statsNames p:last-child {
-  margin-top: 12px;
+margin-top: 12px;
 }
 
 #statsGraph > div:last-child {
-  margin-top: 20px;
+margin-top: 20px;
 }
 
 /* ---------- Changes (buffs / nerfs) ---------- */
 
 #speciesChangesContainer {
-  margin: 0 var(--gutter);
-  padding: 16px 0 6px;
-  border-top: 1px solid var(--border-subtle);
-  text-align: left;
+margin: 0 var(--gutter);
+padding: 16px 0 6px;
+border-top: 1px solid var(--border-subtle);
+text-align: left;
 }
 
 #speciesChanges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 10px;
-  width: auto;
+display: flex;
+flex-wrap: wrap;
+gap: 8px 10px;
+width: auto;
 }
 
 #speciesChanges > div {
-  gap: 8px;
-  padding: 5px 12px;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+gap: 8px;
+padding: 5px 12px;
+background: var(--surface-subtle);
+border: 1px solid var(--border-subtle);
+border-radius: 10px;
 }
 
 .speciesPanelStatPadding {
@@ -552,91 +552,91 @@
 
 #speciesEvolutionsText,
 #speciesFormesText {
-  margin-left: 20px;
+margin-left: 20px;
 }
 
 #speciesEvolutionsText,
 #speciesFormesContainer {
-  text-align: left !important;
+text-align: left !important;
 }
 
 #speciesEvolutionsMainContainer {
-  padding: 22px 0 0;
+padding: 22px 0 0;
 }
 
 /* ---------- Wide screens: sprite beside name, search on the right; abilities | stats ---------- */
 
 @media only screen and (min-width: 800px) {
   #speciesHero {
-    grid-template-columns: auto minmax(0, 1fr) clamp(190px, 26vw, 260px);
-    grid-template-areas: "stage identity search";
-    gap: 24px;
-    padding-top: 22px;
-    padding-bottom: 26px;
+  grid-template-columns: auto minmax(0, 1fr) clamp(190px, 26vw, 260px);
+  grid-template-areas: "stage identity search";
+  gap: 24px;
+  padding-top: 22px;
+  padding-bottom: 26px;
   }
 
   #speciesSearch {
-    align-self: start;
+  align-self: start;
   }
 
   #speciesSpriteStage {
-    width: 160px;
-    height: 160px;
+  width: 160px;
+  height: 160px;
   }
 
   #speciesSpriteStage::after {
-    bottom: 18px;
-    height: 12px;
+  bottom: 18px;
+  height: 12px;
   }
 
   #speciesSprite {
-    width: 128px;
-    height: 128px;
+  width: 128px;
+  height: 128px;
   }
 
   #shinyContainer {
-    top: 8px;
-    right: 8px;
+  top: 8px;
+  right: 8px;
   }
 
   #shinyToggle {
-    width: 30px;
-    height: 30px;
+  width: 30px;
+  height: 30px;
   }
 
   #shinyToggle img {
-    width: 18px;
-    height: 18px;
+  width: 18px;
+  height: 18px;
   }
 
   #speciesPanelSubcontainer1 {
-    font-size: 38px;
+  font-size: 38px;
   }
 
   #speciesID {
-    font-size: 20px !important;
+  font-size: 20px !important;
   }
 
   #speciesPanelData {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   }
 
   #speciesPanelAbilitiesColumn {
-    padding: 22px 28px 24px 0;
+  padding: 22px 28px 24px 0;
   }
 
   #speciesBaseStatsGraphContainer {
-    padding: 22px 0 26px 28px;
-    border-top: 0;
-    border-left: 1px solid var(--border-subtle);
+  padding: 22px 0 26px 28px;
+  border-top: 0;
+  border-left: 1px solid var(--border-subtle);
   }
 
   #statsGraph {
-    flex-basis: 300px;
+  flex-basis: 300px;
   }
 
   #speciesChangesContainer {
-    padding-top: 18px;
+  padding-top: 18px;
   }
 }
 
@@ -644,7 +644,7 @@
 
 @media only screen and (max-width: 340px) {
   #speciesTypesContainer .background {
-    width: 64px;
+  width: 64px;
   }
 }
 /* ---------- Evolutions ---------- */
@@ -664,13 +664,13 @@
 }
 
 #speciesEvoTable {
-  background: none !important;
-  border: none !important;
+background: none !important;
+border: none !important;
 }
 
 #speciesEvoTableContainer {
-  box-shadow: none !important;
-  margin: 0% !important;
+box-shadow: none !important;
+margin: 0% !important;
 }
 
 /* ---------- Mini sprites ---------- */
@@ -708,13 +708,13 @@
 
 #speciesDefensiveTypeChartContainer,
 #speciesOffensiveTypeChartContainer {
-  padding: 30px 0px 10px 0px;
+padding: 30px 0px 10px 0px;
 }
 
 #speciesDefensiveTypeChart,
 #speciesOffensiveTypeChart {
-  justify-content: center;
-  padding: 5px 0px 5px 0px;
+justify-content: center;
+padding: 5px 0px 5px 0px;
 }
 
 .typeChartDefensive0,
@@ -756,28 +756,150 @@
 
 @media only screen and (max-width: 500px) {
   #speciesPanelMainContainer .backgroundSmall {
-    width: 32px;
+  width: 32px;
   }
 }
 
 /* ---------- Learnsets ---------- */
 
 #speciesPanelTablesContainer > table {
-  width: 100%;
+width: 100%;
+box-shadow: none;
 }
 
-#speciesPanelTablesContainer > table > thead > tr > th {
-  padding: 0.5rem 0.5rem;
-  font-weight: 700;
-  color: var(--text);
-  background: var(--surface-subtle);
+/* A hairline frame around the grid only (an outline on the table would also box in the title) */
+#speciesPanelTablesContainer > table > thead > tr > :first-child,
+#speciesPanelTablesContainer > table > tbody > tr > :first-child {
+box-shadow: inset 1px 0 0 var(--border-subtle);
+}
+
+#speciesPanelTablesContainer > table > thead > tr > :last-child,
+#speciesPanelTablesContainer > table > tbody > tr > :last-child {
+box-shadow: inset -1px 0 0 var(--border-subtle);
 }
 
 .speciesPanelLearnsetsTableMargin {
-  margin-top: 75px;
-  margin-bottom: 75px;
+  --accent: var(--text-faint);
+  margin-top: 56px;
+  margin-bottom: 56px;
   max-width: 95%;
   font-size: min(max(2.5vw, 14.5px), 17px) !important;
+}
+
+/* The top edge of each table uses the label colour that learn method already has elsewhere on the site */
+#speciesPanelLevelUpFromPreviousEvoTable,
+#speciesPanelLevelUpTable {
+--accent: var(--label-green);
+}
+
+#speciesPanelTMHMTable {
+--accent: var(--label-cyan);
+}
+
+#speciesPanelTutorTable {
+--accent: var(--label-yellow);
+}
+
+#speciesPanelEggMovesTable {
+--accent: var(--label-magenta);
+}
+
+/* Section titles: left aligned with the panel's burlywood tick; Hide sits at the right end.
+ *  The right padding keeps a long title from running into the button on narrow screens. */
+#speciesPanelTablesContainer > table > caption {
+position: relative;
+padding: 0 58px 12px 13px;
+font-size: 15px;
+font-weight: 700;
+letter-spacing: 0.02em;
+text-align: left;
+color: var(--text);
+}
+
+#speciesPanelTablesContainer > table > caption::before {
+content: "";
+position: absolute;
+left: 0;
+top: 2px;
+width: 3px;
+height: 14px;
+background: var(--theme-color);
+border-radius: 2px;
+}
+
+#speciesPanelTablesContainer > table > caption > button {
+position: absolute;
+top: -3px;
+right: 0;
+margin: 0;
+}
+
+/* Header row: quiet labels and a thin top edge in the method's colour */
+#speciesPanelTablesContainer > table > thead {
+background: var(--surface-head);
+box-shadow: inset 0 3px 0 var(--accent);
+}
+
+#speciesPanelTablesContainer > table > thead > tr > th {
+padding: 0.55rem 0.5rem 0.5rem;
+font-size: 14px;
+font-weight: 700;
+color: var(--text-muted);
+background: none;
+}
+
+#speciesPanelTablesContainer > table > thead > tr > th.th-sort-asc,
+#speciesPanelTablesContainer > table > thead > tr > th.th-sort-desc {
+color: var(--text);
+}
+
+@media (hover: hover) {
+  #speciesPanelTablesContainer > table > thead > tr > th:hover {
+  color: var(--text);
+  }
+}
+
+/* Rows keep their height (they are tap targets) */
+#speciesPanelTablesContainer tbody td {
+padding-top: 6px;
+padding-bottom: 6px;
+}
+
+/* The move name and its power stay bright; level, accuracy, PP and the effect step back */
+#speciesPanelTablesContainer tbody .speciesPanelLearnsetsAccuracy,
+#speciesPanelTablesContainer tbody .speciesPanelLearnsetsPP,
+#speciesPanelTablesContainer tbody .speciesPanelLearnsetsEffect,
+#speciesPanelLevelUpTable tbody td:first-child {
+color: var(--text-muted);
+}
+
+#speciesPanelTablesContainer tbody td {
+font-variant-numeric: tabular-nums;
+}
+
+#speciesPanelTablesContainer tbody .speciesPanelLearnsetsPower {
+color: var(--text);
+}
+
+/* Move names and effects read left to right; the numbers stay centred.
+ *  (The Egg Moves header has a hidden first cell, so its Name is the second one.) */
+#speciesPanelLevelUpTable th:nth-child(2),
+#speciesPanelEggMovesTable th:nth-child(2),
+#speciesPanelLevelUpFromPreviousEvoTable th:first-child,
+#speciesPanelTMHMTable th:first-child,
+#speciesPanelTutorTable th:first-child,
+#speciesPanelTablesContainer th.speciesPanelLearnsetsEffect,
+#speciesPanelTablesContainer tbody td.bold,
+#speciesPanelTablesContainer tbody td.speciesPanelLearnsetsEffect {
+padding-left: 12px;
+text-align: left;
+}
+
+/* Split icons: smaller and centred in the row */
+#speciesPanelTablesContainer .splitIcon {
+display: block;
+width: 30px;
+margin: 0 auto;
 }
 
 .speciesPanelLearnsetsTableMargin th,
@@ -798,10 +920,10 @@
 #hideTMHM,
 #hideTutor,
 #hideEggMoves {
-  padding: 0px;
-  margin: 0px 0px 4px 4px;
-  width: 50px !important;
-  border: 1px solid var(--border-strong);
+padding: 0px;
+margin: 0px 0px 4px 4px;
+width: 50px !important;
+border: 1px solid var(--border-strong);
 }
 
 #hideLevelUpFromPreviousEvolution.activeSetting,
@@ -809,7 +931,7 @@
 #hideTMHM.activeSetting,
 #hideTutor.activeSetting,
 #hideEggMoves.activeSetting {
-  border: 1px solid var(--negative);
+border: 1px solid var(--negative);
 }
 
 /* ---------- Responsive ---------- */
@@ -817,10 +939,10 @@
 @media only screen and (max-width: 600px) {
   /* the panel becomes full-bleed on phones */
   #speciesPanelMainContainer {
-    max-width: revert !important;
-    border: none !important;
-    border-radius: 0;
-    box-shadow: none;
+  max-width: revert !important;
+  border: none !important;
+  border-radius: 0;
+  box-shadow: none;
   }
 }
 
@@ -839,22 +961,22 @@
 /* Shrink evolution conditions on narrow screens */
 @media only screen and (max-width: 500px) {
   #speciesEvoTable {
-    font-size: 16px;
+  font-size: 16px;
   }
 
   #speciesPanelContainer .backgroundSmall[class*="TYPE_"] {
-    font-size: 9px !important;
-    letter-spacing: -0.3px;
+  font-size: 9px !important;
+  letter-spacing: -0.3px;
   }
 }
 
 @media only screen and (max-width: 450px) {
   #speciesEvoTable {
-    font-size: 15px;
+  font-size: 15px;
   }
 
   #speciesEvoTable img {
-    padding: 0px 5px 5px 5px !important;
+  padding: 0px 5px 5px 5px !important;
   }
 
   .evoLongLineLength {
@@ -868,7 +990,7 @@
 
 @media only screen and (max-width: 359px) {
   #speciesEvoTable {
-    font-size: 14px;
+  font-size: 14px;
   }
 
   .evoLongLineLength {
