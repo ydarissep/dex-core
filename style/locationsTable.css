@@ -133,10 +133,12 @@
   font-weight: 700;
   cursor: default !important;
   background: var(--surface-head);
+  /*
   background: linear-gradient(
     color-mix(in srgb, var(--accent) 10%, var(--surface-head)),
     var(--surface-head)
   );
+  */
   box-shadow: inset 0 3px 0 var(--accent);
   border-bottom: 1px solid var(--border-subtle);
 }
