@@ -145,8 +145,8 @@ min-width: 0;
 /* Section labels (Abilities, Base stats, Evolution...): a small accent tick hangs in the margin */
 .speciesPanelText {
   position: relative;
-  margin-bottom: 5px;
-  font-size: 15px !important;
+  margin: 25px 0px 25px 0px;
+  font-size: 18px !important;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--text);
@@ -783,7 +783,7 @@ box-shadow: inset -1px 0 0 var(--border-subtle);
   margin-top: 56px;
   margin-bottom: 56px;
   max-width: 95%;
-  font-size: min(max(2.5vw, 14.5px), 17px) !important;
+  font-size: min(max(2.5vw, 14.5px), 19px) !important;
 }
 
 /* The top edge of each table uses the label colour that learn method already has elsewhere on the site */
@@ -809,7 +809,7 @@ box-shadow: inset -1px 0 0 var(--border-subtle);
 #speciesPanelTablesContainer > table > caption {
 position: relative;
 padding: 0 58px 12px 13px;
-font-size: 15px;
+font-size: 17px;
 font-weight: 700;
 letter-spacing: 0.02em;
 text-align: left;
