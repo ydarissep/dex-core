@@ -561,7 +561,7 @@ text-align: left !important;
 }
 
 #speciesEvolutionsMainContainer {
-padding: 22px 0 0;
+padding: 22px 0 8px;
 }
 
 /* ---------- Wide screens: sprite beside name, search on the right; abilities | stats ---------- */
@@ -663,14 +663,210 @@ padding: 22px 0 0;
   }
 }
 
-#speciesEvoTable {
-background: none !important;
-border: none !important;
+/* Every evolution and forme is a small card: the sprite first, then what it takes (or its name) */
+#speciesEvoTableContainer {
+  display: block;
+  width: auto;
+  margin: 0 20px !important;
+  box-shadow: none !important;
 }
 
-#speciesEvoTableContainer {
-box-shadow: none !important;
-margin: 0% !important;
+#speciesEvoTableContainer > tbody {
+  display: block;
+}
+
+/* One column of cards per stage, a chevron between stages */
+#speciesEvoTable {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  padding: 4px 0 10px;
+  overflow-x: auto;
+  background: none !important;
+  border: none !important;
+}
+
+#speciesEvoTable > td {
+  position: relative;
+  display: grid;
+  grid-template-columns: 250px;
+  gap: 8px;
+  padding: 0;
+  text-align: left;
+}
+
+/* the first stage is only the sprite */
+#speciesEvoTable > td:first-child {
+  grid-template-columns: auto;
+}
+
+/* many branches (Eevee) wrap into columns instead of one long list */
+#speciesEvoTable > td:has(> :nth-child(5)) {
+  grid-template-columns: repeat(2, 250px);
+}
+
+#speciesEvoTable > td:has(> :nth-child(9)) {
+  grid-template-columns: repeat(3, 250px);
+}
+
+/* the JS adds this class to lines of four stages or more */
+#speciesEvoTable.evoLongLineLength > td {
+  grid-template-columns: 220px;
+}
+
+#speciesEvoTable.evoLongLineLength > td:first-child {
+  grid-template-columns: auto;
+}
+
+#speciesEvoTable > td + td::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -28px;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-top: 2px solid var(--text-faint);
+  border-right: 2px solid var(--text-faint);
+  transform: rotate(45deg);
+}
+
+#speciesEvoTable .hyperlink,
+#speciesFormes .hyperlink {
+  box-sizing: border-box;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  text-decoration: none;
+  line-height: 1.25;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+#speciesEvoTable .hyperlink {
+  min-height: 58px;
+  padding: 4px 14px 4px 5px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+#speciesEvoTable td:first-child > .hyperlink {
+  padding-right: 5px;
+}
+
+#speciesEvoTable .hyperlink > img {
+  order: -1;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+}
+
+/* the name span is empty on evolutions */
+#speciesEvoTable .hyperlink > span:empty {
+  display: none;
+}
+
+#speciesEvoTable .evoMethod {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  cursor: inherit;
+}
+
+#speciesFormes {
+  gap: 8px;
+  padding: 4px 20px 10px;
+  justify-content: flex-start;
+}
+
+#speciesFormes .hyperlink {
+  padding: 3px 16px 3px 6px;
+  font-size: 16px;
+  color: var(--text);
+}
+
+#speciesFormes .hyperlink > img {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+
+#speciesFormes .underline {
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  #speciesEvoTable .hyperlink:hover,
+  #speciesFormes .hyperlink:hover {
+    color: var(--text) !important;
+    background: var(--hover-bg);
+    border-color: var(--theme-color);
+  }
+
+  #speciesEvoTable .evoMethod:hover {
+    background: none;
+  }
+}
+
+/* Narrower than the longest lines: fewer columns, then the stages stack */
+@media only screen and (max-width: 1000px) {
+  #speciesEvoTable > td:has(> :nth-child(9)) {
+    grid-template-columns: repeat(2, 250px);
+  }
+
+  #speciesEvoTable.evoLongLineLength {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 38px;
+  }
+
+  #speciesEvoTable.evoLongLineLength > td {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)) !important;
+  }
+
+  #speciesEvoTable.evoLongLineLength > td:first-child {
+    grid-template-columns: auto !important;
+    justify-content: start;
+  }
+
+  #speciesEvoTable.evoLongLineLength > td + td::before {
+    top: -26px;
+    left: 26px;
+    margin: 0;
+    transform: rotate(135deg);
+  }
+}
+
+@media only screen and (max-width: 800px) {
+  #speciesEvoTable {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 38px;
+  }
+
+  #speciesEvoTable > td {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)) !important;
+  }
+
+  #speciesEvoTable > td:first-child {
+    grid-template-columns: auto !important;
+    justify-content: start;
+  }
+
+  #speciesEvoTable > td + td::before {
+    top: -26px;
+    left: 26px;
+    margin: 0;
+    transform: rotate(135deg);
+  }
+}
+
+@media only screen and (max-width: 359px) {
+  #speciesEvoTable .hyperlink {
+    font-size: 14px;
+  }
 }
 
 /* ---------- Mini sprites ---------- */
@@ -958,46 +1154,10 @@ border: 1px solid var(--negative);
   }
 }
 
-/* Shrink evolution conditions on narrow screens */
+/* Smaller type badges in evolution lines on narrow screens */
 @media only screen and (max-width: 500px) {
-  #speciesEvoTable {
-  font-size: 16px;
-  }
-
   #speciesPanelContainer .backgroundSmall[class*="TYPE_"] {
   font-size: 9px !important;
   letter-spacing: -0.3px;
-  }
-}
-
-@media only screen and (max-width: 450px) {
-  #speciesEvoTable {
-  font-size: 15px;
-  }
-
-  #speciesEvoTable img {
-  padding: 0px 5px 5px 5px !important;
-  }
-
-  .evoLongLineLength {
-    font-size: 14px !important;
-  }
-
-  .evoLongLineLength img {
-    padding: 0px 3px 5px 3px !important;
-  }
-}
-
-@media only screen and (max-width: 359px) {
-  #speciesEvoTable {
-  font-size: 14px;
-  }
-
-  .evoLongLineLength {
-    font-size: 13px !important;
-  }
-
-  .evoLongLineLength img {
-    padding: 0px 0px 5px 0px !important;
   }
 }
