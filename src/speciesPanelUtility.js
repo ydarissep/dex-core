@@ -300,8 +300,8 @@ async function createSpeciesPanel(name){
         const defensiveTypeEffectivenessValue = document.createElement("span")
         defensiveTypeEffectivenessContainer.className = "flex flexCenter flexColumn speciesDefensiveTypeChartMarginTop"
         checkType.innerText = sanitizeString(type)
-        if(checkType.innerText.length > 6){
-            checkType.innerText = checkType.innerText.substring(0, 6)
+        if(checkType.innerText.length > 3){
+            checkType.innerText = checkType.innerText.substring(0, 3)
         }
         checkType.className = `backgroundSmall ${type}`
 
@@ -329,8 +329,8 @@ async function createSpeciesPanel(name){
             const offensiveTypeEffectivenessValue = document.createElement("span")
             offensiveTypeEffectivenessContainer.className = "flex flexCenter flexColumn speciesOffensiveTypeChartMarginTop"
             checkType.innerText = sanitizeString(type)
-            if(checkType.innerText.length > 6){
-                checkType.innerText = checkType.innerText.substring(0, 6)
+            if(checkType.innerText.length > 3){
+                checkType.innerText = checkType.innerText.substring(0, 3)
             }
             checkType.className = `backgroundSmall ${type}`
     
