@@ -1022,7 +1022,7 @@ padding: 22px 0 8px;
   text-shadow: none;
   background-image: linear-gradient(var(--surface-row-odd), var(--surface-row-odd));
   background-repeat: no-repeat;
-  background-position: 0 100%;
+  background-position: 0 113%;
   background-size: 100% calc(100% - 3px);
 }
 
