@@ -1,8 +1,8 @@
 /* ==========================================================================
-   style.css
-   Design tokens, base elements and components shared by every page.
-   Load this file first: the other stylesheets read the variables below.
-   ========================================================================== */
+ *  style.css
+ *  Design tokens, base elements and components shared by every page.
+ *  Load this file first: the other stylesheets read the variables below.
+ *  ========================================================================== */
 
 :root {
   color-scheme: dark;
@@ -88,8 +88,8 @@
 }
 
 /* ==========================================================================
-   Base
-   ========================================================================== */
+ *  Base
+ *  ========================================================================== */
 
 html {
   scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
@@ -123,8 +123,8 @@ body {
 }
 
 /* ==========================================================================
-   Type badges and move categories
-   ========================================================================== */
+ *  Type badges and move categories
+ *  ========================================================================== */
 
 .TYPE_NORMAL {background: rgb(var(--TYPE_NORMAL));}
 .TYPE_FIRE {background: rgb(var(--TYPE_FIRE));}
@@ -180,8 +180,8 @@ body {
 }
 
 /* ==========================================================================
-   Semantic text colors (move names, items, stats, abilities, ...)
-   ========================================================================== */
+ *  Semantic text colors (move names, items, stats, abilities, ...)
+ *  ========================================================================== */
 
 .Move, .Target {color: var(--label-green);}
 .Item, .Split {color: var(--label-pink);}
@@ -196,8 +196,8 @@ body {
 .tutorLearnsets {color: var(--label-yellow) !important;}
 
 /* ==========================================================================
-   Buttons
-   ========================================================================== */
+ *  Buttons
+ *  ========================================================================== */
 
 button[type='button'] {
   width: 100px;
@@ -212,9 +212,9 @@ button[type='button'] {
   border-radius: var(--radius-md);
   cursor: pointer;
   transition:
-    background-color var(--dur-fast) ease,
-    border-color var(--dur-fast) ease,
-    transform var(--dur-fast) ease;
+  background-color var(--dur-fast) ease,
+  border-color var(--dur-fast) ease,
+  transform var(--dur-fast) ease;
 }
 
 button[type='button']:active {
@@ -223,17 +223,17 @@ button[type='button']:active {
 
 #tableButton,
 #tableInput {
-  padding: 8px 0;
+padding: 8px 0;
 }
 
 #tableButton,
 #footerButtonContainer,
 #tableFilter {
-  user-select: none;
+user-select: none;
 }
 
 /* Active button: burlywood border. The :hover variant is listed so the
-   generic button hover rule further down can't override it. */
+ *  generic button hover rule further down can't override it. */
 button[type='button'].activeButton,
 button[type='button'].activeButton:hover {
   border-color: var(--theme-color);
@@ -242,47 +242,47 @@ button[type='button'].activeButton:hover {
 /* ---------- Main navigation: quiet tabs, the current one underlined ---------- */
 
 #tableButton {
-  display: block;
-  max-width: 640px;
-  margin: 4px auto 0;
-  border-bottom: 1px solid var(--border-subtle);
+display: block;
+max-width: 640px;
+margin: 4px auto 0;
+border-bottom: 1px solid var(--border-subtle);
 }
 
 #tableButton button[type='button'] {
-  width: auto;
-  margin: 0 0 -1px;
-  padding: 10px 16px 9px;
-  font-size: 16px;
-  color: var(--text-muted);
-  background: none;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  transition: color var(--dur-fast) ease;
+width: auto;
+margin: 0 0 -1px;
+padding: 10px 16px 9px;
+font-size: 16px;
+color: var(--text-muted);
+background: none;
+border: 0;
+border-bottom: 2px solid transparent;
+border-radius: 0;
+transition: color var(--dur-fast) ease;
 }
 
 #tableButton button[type='button']:active {
-  transform: none;
+transform: none;
 }
 
 #tableButton button[type='button'].activeButton,
 #tableButton button[type='button'].activeButton:hover {
-  color: var(--text);
-  background: none !important;
-  border-bottom-color: var(--theme-color);
+color: var(--text);
+background: none !important;
+border-bottom-color: var(--theme-color);
 }
 
 @media only screen and (max-width: 480px) {
   #tableButton button[type='button'] {
-    padding: 10px 9px 9px;
-    font-size: 15px;
+  padding: 10px 9px 9px;
+  font-size: 15px;
   }
 }
 
 @media only screen and (max-width: 400px) {
   #tableButton button[type='button'] {
-    padding: 10px 6px 9px;
-    font-size: 14.5px;
+  padding: 10px 6px 9px;
+  font-size: 14.5px;
   }
 }
 
@@ -335,8 +335,8 @@ button[type='button'].activeButton:hover {
   cursor: pointer;
   user-select: none;
   transition:
-    background-color var(--dur) ease-in-out,
-    transform var(--dur) var(--ease);
+  background-color var(--dur) ease-in-out,
+  transform var(--dur) var(--ease);
 }
 
 @media only screen and (max-width: 1550px) {
@@ -346,8 +346,8 @@ button[type='button'].activeButton:hover {
 }
 
 /* ==========================================================================
-   Tables
-   ========================================================================== */
+ *  Tables
+ *  ========================================================================== */
 
 table {
   margin: auto;
@@ -360,7 +360,7 @@ thead {
 }
 
 /* No transitions on th or tr on purpose: hover feedback on a dense list
-   should be instant, a fade feels laggy. */
+ *  should be instant, a fade feels laggy. */
 th {
   padding: 6px 5px;
   font-weight: 700;
@@ -395,8 +395,8 @@ tbody > tr:nth-of-type(odd) {
 }
 
 /* ==========================================================================
-   Search input
-   ========================================================================== */
+ *  Search input
+ *  ========================================================================== */
 
 input[type="search"] {
   box-sizing: border-box;
@@ -416,9 +416,9 @@ input[type="search"] {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   transition:
-    background-color var(--dur-fast) ease,
-    border-color var(--dur-fast) ease,
-    box-shadow var(--dur-fast) ease;
+  background-color var(--dur-fast) ease,
+  border-color var(--dur-fast) ease,
+  box-shadow var(--dur-fast) ease;
 }
 
 input[type="search"]::placeholder {
@@ -444,12 +444,12 @@ input[type="search"]:focus {
 }
 
 /* ==========================================================================
-   Filters
-   ========================================================================== */
+ *  Filters
+ *  ========================================================================== */
 
 #tableFilter {
-  max-width: 1000px;
-  margin: auto;
+max-width: 1000px;
+margin: auto;
 }
 
 .tableFilter,
@@ -464,8 +464,8 @@ input[type="search"]:focus {
   background: var(--surface-subtle) !important;
   cursor: pointer;
   transition:
-    background-color var(--dur-fast) ease,
-    border-color var(--dur-fast) ease;
+  background-color var(--dur-fast) ease,
+  border-color var(--dur-fast) ease;
 }
 
 .filterContainer {
@@ -516,100 +516,217 @@ input[type="search"]:focus {
 }
 
 /* ==========================================================================
-   Overlays and popups
-   ========================================================================== */
+ *  Overlays and popups
+ *  ========================================================================== */
 
 #overlay,
 #overlayAbilities {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  overflow-y: scroll;
-  overscroll-behavior: contain;
-  background-color: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(3px);
+display: none;
+position: fixed;
+inset: 0;
+z-index: 9999;
+overflow-y: scroll;
+overscroll-behavior: contain;
+background-color: rgba(0, 0, 0, 0.6);
+backdrop-filter: blur(3px);
 }
 
 #popup,
 #popupAbilities {
-  width: fit-content;
-  margin: auto;
-  padding: 12px;
-  background-color: var(--surface-popup);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+box-sizing: border-box;
+width: fit-content;
+margin: auto;
+padding: 18px 20px 20px;
+background-color: var(--surface-popup);
+border: 1px solid var(--border);
+border-radius: var(--radius-lg);
+box-shadow: var(--shadow-lg);
 }
 
 #popup {
-  max-height: 85%;
-  max-width: 90%;
-  overflow: auto;
+min-width: 250px;
+max-height: 85%;
+max-width: 90%;
+overflow: auto;
 }
 
 #popupAbilities {
-  text-align: left !important;
-  font-size: min(max(2.5vw, 16px), 20px) !important;
-  line-height: 1.4;
+text-align: left !important;
+font-size: min(max(2.5vw, 16px), 20px) !important;
+line-height: 1.4;
 }
 
-#popup h2 {
-  margin-top: 0;
-  text-align: center;
-}
+/* ---------- Popup title: the move or Pokémon name, with a hairline under it ---------- */
 
-#popup ul {
-  padding-left: 20px;
-}
-
-#popup li {
-  text-align: left !important;
+#popup h2,
+#popup > .bold:first-child {
+min-width: 0 !important;
+margin: 0 0 16px;
+padding-bottom: 12px;
+font-size: 26px !important;
+line-height: 1.15;
+text-align: center;
+border-bottom: 1px solid var(--border-subtle);
 }
 
 #popup p {
-  margin-bottom: 10px;
-  line-height: 1.4;
+margin-bottom: 10px;
+line-height: 1.4;
 }
 
-.popupFilterButton {
-  border: 1px solid var(--border-strong) !important;
+/* ---------- Sections (locations, egg groups, held items): the same tick as the panel headings.
+ *  The JS sets these sizes inline, hence the attribute selectors and !important. ---------- */
+
+#popup > .bold[style*="font-size"]:not(:first-child):not(.popupTrainerMoveEffect) {
+margin: 20px 0 6px;
+padding: 0 !important;
+font-size: 16px !important;
+letter-spacing: 0.02em;
+color: var(--text) !important;
 }
+
+#popup > .bold[style*="font-size"]:not(:first-child):not(.popupTrainerMoveEffect)::before {
+content: "";
+display: inline-block;
+width: 3px;
+height: 14px;
+margin-right: 8px;
+vertical-align: -2px;
+background: var(--theme-color);
+border-radius: 2px;
+}
+
+/* encounter rows: the method steps back, the percentage keeps its red-to-green tint (softened) */
+#popup > div[style*="font-size: 20px"]:not(.bold) {
+font-size: 17px !important;
+line-height: 1.6;
+color: var(--text-muted);
+}
+
+#popup > div[style*="font-size: 20px"] > span[style*="color"] {
+font-weight: 700;
+font-variant-numeric: tabular-nums;
+filter: saturate(0.55) brightness(1.12);
+}
+
+/* plain rows with no inline style (egg groups, held items) */
+#popup > div:not(.bold):not([style]) {
+font-size: 17px;
+line-height: 1.6;
+}
+
+/* ---------- Links and flags inside popups: quiet chips instead of underlined text ---------- */
+
+#popup .hyperlink {
+display: inline-block;
+padding: 3px 12px;
+font-size: 15px;
+color: var(--text);
+text-decoration: none;
+background: var(--surface-subtle);
+border: 1px solid var(--border);
+border-radius: var(--radius-pill);
+}
+
+@media (hover: hover) {
+  #popup .hyperlink:hover {
+  color: var(--text) !important;
+  background: var(--hover-bg);
+  border-color: var(--theme-color);
+  }
+}
+
+#popup ul {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 8px;
+max-width: 440px; /* caps a row at about three flags; raise or lower to taste */
+margin: 0 auto 4px;
+padding: 0;
+list-style: none;
+}
+
+#popup li {
+margin: 0;
+text-align: left !important;
+}
+
+/* ---------- Move popup ---------- */
 
 .popupTrainerMoveTypeSplitContainer {
   display: flex;
+  align-items: center;
   justify-content: center;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
 }
 
 .popupTrainerMoveType {
-  margin-right: 15px;
+  margin-right: 12px;
 }
 
+#popup .splitIcon {
+width: 34px;
+}
+
+/* Power / PP / Acc as one strip: a big number over a small label */
 .popupTrainerMoveStat {
   display: inline-block;
+  box-sizing: border-box;
   width: 33.3%;
-  padding-bottom: 15px;
-  font-weight: 700;
+  margin-bottom: 16px;
+  padding: 10px 4px 11px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
   white-space: nowrap;
   text-align: center;
+  vertical-align: top;
+  color: var(--text-muted);
+  background: var(--surface-subtle);
   font-variant-numeric: tabular-nums;
 }
 
+.popupTrainerMoveStat::first-line {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.popupTrainerMoveStat:first-of-type {
+  border-radius: 10px 0 0 10px;
+}
+
+.popupTrainerMoveStat:last-of-type {
+  border-radius: 0 10px 10px 0;
+}
+
+.popupTrainerMoveStat + .popupTrainerMoveStat {
+  border-left: 1px solid var(--border-subtle);
+}
+
 .popupTrainerMoveEffect {
-  margin-bottom: 15px;
+  margin-bottom: 16px;
   text-align: center;
 }
 
 .popupTrainerMoveDescription {
-  width: min(250px, 100%);
+  width: min(300px, 100%);
+  margin: 0 auto 14px;
   text-align: left;
-  line-height: 1.4;
+  line-height: 1.45;
+}
+
+.popupFilterButton {
+  display: block;
+  margin: 16px auto 0 !important;
+  padding: 8px 28px;
+  border: 1px solid var(--border-strong) !important;
 }
 
 /* ==========================================================================
-   Links, footer, credits
-   ========================================================================== */
+ *  Links, footer, credits
+ *  ========================================================================== */
 
 .hyperlink {
   color: #ffffff;
@@ -635,12 +752,12 @@ input[type="search"]:focus {
 }
 
 #footerName {
-  font-size: revert !important;
+font-size: revert !important;
 }
 
 /* ==========================================================================
-   Utilities
-   ========================================================================== */
+ *  Utilities
+ *  ========================================================================== */
 
 .underline {text-decoration: underline;}
 .bold {font-weight: 700;}
@@ -668,9 +785,9 @@ input[type="search"]:focus {
 }
 
 /* ==========================================================================
-   Hover states (only on devices that can hover, so touch screens don't
-   get "stuck" hover styles after a tap)
-   ========================================================================== */
+ *  Hover states (only on devices that can hover, so touch screens don't
+ *  get "stuck" hover styles after a tap)
+ *  ========================================================================== */
 
 @media (hover: hover) {
   button[type='button']:hover {
@@ -683,10 +800,10 @@ input[type="search"]:focus {
   }
 
   #tableButton button[type='button']:hover {
-    color: var(--text);
-    background: none;
-    border-color: transparent;
-    border-bottom-color: var(--border-strong);
+  color: var(--text);
+  background: none;
+  border-color: transparent;
+  border-bottom-color: var(--border-strong);
   }
 
   .utilityButton:hover {
@@ -707,9 +824,9 @@ input[type="search"]:focus {
 }
 
 /* ==========================================================================
-   Respect "reduce motion". Animations still finish (so end states apply),
-   they just stop being visible.
-   ========================================================================== */
+ *  Respect "reduce motion". Animations still finish (so end states apply),
+ *  they just stop being visible.
+ *  ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   *,
