@@ -150,6 +150,7 @@ min-width: 0;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--text);
+  display: none;
 }
 
 .speciesPanelText::before {
@@ -280,7 +281,7 @@ grid-area: identity;
 display: flex;
 flex-direction: column;
 align-items: flex-start;
-gap: 10px;
+gap: 17px;
 min-width: 0;
 }
 
@@ -359,34 +360,51 @@ height: 38px;
 
 /* ---------- Abilities | base stats ---------- */
 
+/* Three soft cards: abilities and base stats side by side, innates in a full-width row below.
+   (Phones: abilities, base stats, innates, one under the other.) */
 #speciesPanelData {
 display: grid;
 grid-template-columns: minmax(0, 1fr);
-margin: 0 var(--gutter);
-border-top: 1px solid var(--border-subtle);
+grid-template-areas:
+"abilities"
+"stats"
+"innates";
+gap: 14px;
+margin: 20px var(--gutter) 6px;
 text-align: left;
 }
 
+/* This wrapper only groups abilities and innates in the HTML:
+   let its children sit in the grid directly so they can be placed independently */
 #speciesPanelAbilitiesColumn {
-min-width: 0;
-padding: 18px 0 20px;
-}
-
-#speciesBaseStatsGraphContainer {
-min-width: 0;
-padding: 18px 0 22px;
-border-top: 1px solid var(--border-subtle);
+display: contents;
 }
 
 #speciesAbilitiesMainContainer,
+#speciesBaseStatsGraphContainer,
 #speciesInnatesMainContainer {
-padding: 0;
+min-width: 0;
+padding: 12px 22px 12px;
+background: var(--surface-subtle);
+border: 1px solid var(--border-subtle);
+border-radius: var(--radius-md);
+}
+
+#speciesAbilitiesMainContainer {
+grid-area: abilities;
+}
+
+#speciesBaseStatsGraphContainer {
+grid-area: stats;
 }
 
 #speciesInnatesMainContainer {
-margin-top: 18px;
-padding-top: 16px;
-border-top: 1px solid var(--border-subtle);
+grid-area: innates;
+}
+
+/* Headings inside the cards (same specificity as the shared rule above, so this must stay below it) */
+#speciesPanelData .speciesPanelText {
+margin: 22px 0 14px;
 }
 
 #speciesAbilities,
@@ -398,12 +416,25 @@ padding: 0;
 #speciesAbilities > div,
 #speciesInnates > div {
 display: block;
+}
+
+#speciesAbilities > div {
 margin-bottom: 12px;
 }
 
-#speciesAbilities > div:last-child,
-#speciesInnates > div:last-child {
+#speciesAbilities > div:last-child {
 margin-bottom: 0;
+}
+
+/* Innates sit side by side (as many as fit, at least 180px each) */
+#speciesInnates {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 14px 28px;
+}
+
+#speciesInnates > div {
+margin: 0;
 }
 
 #speciesAbilities .hyperlink,
@@ -512,7 +543,7 @@ margin-top: 20px;
 #speciesChangesContainer {
 margin: 0 var(--gutter);
 padding: 16px 0 6px;
-border-top: 1px solid var(--border-subtle);
+/*border-top: 1px solid var(--border-subtle);*/
 text-align: left;
 }
 
@@ -567,6 +598,9 @@ padding: 22px 0 8px;
 /* ---------- Wide screens: sprite beside name, search on the right; abilities | stats ---------- */
 
 @media only screen and (min-width: 800px) {
+  #speciesIdentity {
+  padding: 12px 5px;
+  }
   #speciesHero {
   grid-template-columns: auto minmax(0, 1fr) clamp(190px, 26vw, 260px);
   grid-template-areas: "stage identity search";
@@ -619,16 +653,9 @@ padding: 22px 0 8px;
 
   #speciesPanelData {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  }
-
-  #speciesPanelAbilitiesColumn {
-  padding: 22px 28px 24px 0;
-  }
-
-  #speciesBaseStatsGraphContainer {
-  padding: 22px 0 26px 28px;
-  border-top: 0;
-  border-left: 1px solid var(--border-subtle);
+  grid-template-areas:
+  "abilities stats"
+  "innates   innates";
   }
 
   #statsGraph {
@@ -840,6 +867,10 @@ padding: 22px 0 8px;
 }
 
 @media only screen and (max-width: 800px) {
+  #speciesIdentity {
+    gap: 10px;
+  }
+
   #speciesEvoTable {
     flex-direction: column;
     align-items: stretch;
@@ -1022,7 +1053,7 @@ padding: 22px 0 8px;
   text-shadow: none;
   background-image: linear-gradient(var(--surface-row-odd), var(--surface-row-odd));
   background-repeat: no-repeat;
-  background-position: 0 113%;
+  background-position: 0 100%;
   background-size: 100% calc(100% - 3px);
 }
 
