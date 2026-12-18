@@ -12,7 +12,7 @@ z-index: 9000;
 overflow-y: scroll;
 overscroll-behavior: contain;
 background-color: rgba(0, 0, 0, 0.6);
-backdrop-filter: blur(3px);
+/*backdrop-filter: blur(3px);*/
 }
 
 #speciesPanelMainContainer {
